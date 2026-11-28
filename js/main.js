@@ -378,5 +378,30 @@
     if (a.getAttribute("href") === navPath) a.classList.add("active");
   });
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const wrap = $(".nav-profile");
+    if (wrap && wrap.classList.contains("open")) {
+      wrap.classList.remove("open");
+      const toggle = $(".profile-toggle", wrap);
+      if (toggle) { toggle.setAttribute("aria-expanded", "false"); toggle.focus(); }
+    }
+  });
+
+  $$("[data-password-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const input = document.getElementById(btn.getAttribute("data-password-toggle"));
+      if (!input) return;
+      const reveal = input.type === "password";
+      input.type = reveal ? "text" : "password";
+      btn.setAttribute("aria-pressed", reveal ? "true" : "false");
+      btn.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+    });
+  });
+
+  $$("[data-auth-social]").forEach((btn) => {
+    btn.addEventListener("click", () => toast("Social sign-in is not available in this frontend demo.", "", "Not available"));
+  });
+
   startSlider();
 })();

@@ -6,7 +6,9 @@
 }
 
 @media (max-width: 1180px) {
-  .footer-top { grid-template-columns: repeat(2, 1fr); gap: 44px; }
+  .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 42px 32px; padding-block: 76px 58px; }
+  .footer-about, .footer-newsletter { grid-column: 1 / -1; }
+  .footer-newsletter { max-width: 560px; }
   .team-grid { grid-template-columns: repeat(2, 1fr); }
   .hero-split { gap: 48px; }
   .hero-split-media { height: 480px; }
@@ -85,8 +87,8 @@
   .form-card { padding: 30px 22px; }
   .form-grid { grid-template-columns: 1fr; gap: 18px; }
   .cta-band { flex-direction: column; align-items: flex-start; padding: 38px 28px; gap: 24px; }
-  .footer-top { grid-template-columns: 1fr 1fr; gap: 38px 24px; padding-block: 66px 50px; }
-  .footer-about { grid-column: 1 / -1; }
+  .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 24px; padding-block: 64px 50px; }
+  .footer-bottom { padding-block: 24px 70px; }
   .gallery-grid { grid-auto-rows: 150px; gap: 12px; }
   .g-a, .g-b, .g-c, .g-d, .g-e, .g-f, .g-g, .g-h { grid-column: span 6; grid-row: span 2; }
   .g-c, .g-d, .g-e { grid-column: span 6; }
@@ -102,7 +104,6 @@
   .article-feature .article-body h3 { font-size: 25px; }
   .author-box { flex-direction: column; text-align: center; }
   .share-row { justify-content: center; }
-  .footer-newsletter form { flex-direction: column; }
   .status-row { padding: 18px 20px; }
   .lightbox { padding: 16px; }
   .lightbox-cap { bottom: 12px; font-size: 11px; }
@@ -134,9 +135,12 @@
   .service-card .s-icon { top: 24px; inset-inline-start: 26px; }
   .team-grid { grid-template-columns: 1fr; }
   .team-card .team-img { height: 300px; }
-  .footer-top { grid-template-columns: 1fr; }
-  .footer-about { grid-column: auto; }
-  .footer-bottom { flex-direction: column; gap: 10px; }
+  .footer-top { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 56px 44px; }
+  .footer-about, .footer-newsletter { grid-column: auto; max-width: none; }
+  .footer-newsletter form { flex-direction: column; align-items: stretch; }
+  .footer-newsletter .field { width: 100%; }
+  .footer-newsletter .btn { align-self: flex-end; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
   .display-lg { font-size: 2.2rem; }
   .gallery-grid { grid-auto-rows: 130px; }
   .g-a, .g-b, .g-c, .g-d, .g-e, .g-f, .g-g, .g-h { grid-column: span 12; }
