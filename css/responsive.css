@@ -60,6 +60,10 @@
   .hero-split { grid-template-columns: 1fr; padding-block: 76px; }
   .hero-split.reverse .split-media { order: 0; }
   .hero-split-media { height: 440px; }
+  .hero-split--home2 { height: auto; min-height: 0; max-height: none; display: block; padding-block: 48px 56px; }
+  .h2-hero-grid { grid-template-columns: 1fr; gap: 34px; }
+  .h2-media-stage { height: 420px; padding: 14px 16px; }
+  .h2-marquee-band { padding-block: 34px 38px; }
   .float-card { inset-inline-start: 18px; bottom: 24px; }
   .float-card.top { inset-inline-end: 18px; top: 24px; }
   .article-feature { grid-template-columns: 1fr; }
@@ -94,6 +98,16 @@
   .hero-stats-band { padding-block: 40px 0; }
   .hs-item { padding: 22px 20px; gap: 16px; }
   .hs-icon { width: 50px; height: 50px; border-radius: 15px; }
+  .hero-split--home2 { padding-block: 34px 42px; }
+  .h2-hero-copy h1 { font-size: clamp(1.95rem, 8.2vw, 2.8rem); }
+  .h2-media-stage { height: 350px; padding: 12px 8px; }
+  .h2-float-top { padding: 11px 13px; border-radius: 14px; }
+  .h2-seal { width: 34px; height: 34px; border-radius: 10px; }
+  .h2-float-top strong { font-size: 13px; }
+  .h2-float-bottom { width: min(calc(100% - 16px), 278px); padding: 13px 15px; border-radius: 16px; }
+  .h2-fb-copy strong { font-size: 14px; }
+  .h2-mq-label { font-size: 10px; letter-spacing: .14em; margin-bottom: 18px; }
+  .h2-mq-card { padding: 11px 16px; }
   .topbar-list { gap: 14px; font-size: 11px; }
   .topbar-list a:nth-child(2) { display: none; }
   .logo-mark { width: 36px; height: 36px; }
