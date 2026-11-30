@@ -399,9 +399,5 @@
     });
   });
 
-  $$("[data-auth-social]").forEach((btn) => {
-    btn.addEventListener("click", () => toast("Social sign-in is not available in this frontend demo.", "", "Not available"));
-  });
-
   startSlider();
 })();
