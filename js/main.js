@@ -58,6 +58,122 @@
     }
   }
 
+  const pageMap = {
+    "index.html": { name: "Home", floor: "01" },
+    "home-2.html": { name: "Home 2", floor: "02" },
+    "about.html": { name: "About", floor: "03" },
+    "products.html": { name: "Products", floor: "04" },
+    "product-details.html": { name: "Product Details", floor: "04" },
+    "services.html": { name: "Services", floor: "05" },
+    "service-details.html": { name: "Service Details", floor: "05" },
+    "projects.html": { name: "Projects", floor: "06" },
+    "pricing.html": { name: "Pricing", floor: "07" },
+    "blog.html": { name: "Blog", floor: "08" },
+    "blog-details.html": { name: "Blog Details", floor: "08" },
+    "contact.html": { name: "Contact", floor: "09" },
+    "login.html": { name: "Login", floor: "10" },
+    "signup.html": { name: "Signup", floor: "11" },
+    "maintenance.html": { name: "System Status", floor: "12" },
+    "privacy.html": { name: "Privacy Policy", floor: "14" },
+    "terms.html": { name: "Terms & Conditions", floor: "15" },
+    "sitemap.html": { name: "Sitemap", floor: "16" },
+    "404.html": { name: "Not Found", floor: "00" }
+  };
+
+  let navTimer = null;
+  let floorTimer = null;
+  let safetyTimer = null;
+
+  function ensureTransitionLayer() {
+    let curtain = $(".page-transition");
+    if (!curtain) {
+      curtain = document.createElement("div");
+      curtain.className = "page-transition";
+      document.body.appendChild(curtain);
+    }
+    if (!curtain.dataset.hydrated) {
+      curtain.setAttribute("aria-hidden", "true");
+      curtain.dataset.hydrated = "1";
+      curtain.innerHTML =
+        '<div class="lt-crest"></div>' +
+        '<div class="lt-grid"></div>' +
+        '<div class="lt-rails"><span></span><span></span></div>' +
+        '<div class="lt-seam"></div>' +
+        '<div class="lt-cabin">' +
+          '<div class="lt-badge">' +
+            '<div class="lt-mini-shaft"><span class="lt-mini-cable"></span><span class="lt-mini-car"></span></div>' +
+            '<div class="lt-arrows" aria-hidden="true">' +
+              '<svg viewBox="0 0 16 10" fill="none"><path d="M2 8 8 2l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+              '<svg viewBox="0 0 16 10" fill="none"><path d="M2 8 8 2l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+              '<svg viewBox="0 0 16 10" fill="none"><path d="M2 8 8 2l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lt-info">' +
+            '<div class="lt-status"><span class="lt-dot"></span><span>Ascending</span></div>' +
+            '<strong class="lt-dest">LiftCare</strong>' +
+          '</div>' +
+          '<div class="lt-floor-wrap">' +
+            '<small>FL</small>' +
+            '<span class="lt-floor">01</span>' +
+          '</div>' +
+          '<div class="lt-track"><span class="lt-bar"></span></div>' +
+        '</div>';
+    }
+    return curtain;
+  }
+
+  function resetTransition(immediate) {
+    clearTimeout(navTimer);
+    clearInterval(floorTimer);
+    clearTimeout(safetyTimer);
+    navTimer = null;
+    floorTimer = null;
+    safetyTimer = null;
+    const curtain = $(".page-transition");
+    if (!curtain) return;
+    if (immediate) {
+      curtain.style.transition = "none";
+      curtain.classList.remove("active");
+      void curtain.offsetHeight;
+      curtain.style.transition = "";
+    } else {
+      curtain.classList.remove("active");
+    }
+    const bar = $(".lt-bar", curtain);
+    if (bar) {
+      bar.style.animation = "none";
+      void bar.offsetHeight;
+      bar.style.animation = "";
+    }
+  }
+
+  ensureTransitionLayer();
+
+  window.addEventListener("pageshow", (e) => {
+    resetTransition(true);
+    if (e.persisted) {
+      document.body.classList.remove("no-scroll");
+      const mobile = $(".mobile-nav");
+      const menu = $(".menu-toggle");
+      if (mobile) mobile.classList.remove("open");
+      if (menu) { menu.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); }
+    }
+  });
+
+  window.addEventListener("pagehide", (e) => {
+    clearTimeout(navTimer);
+    clearInterval(floorTimer);
+    clearTimeout(safetyTimer);
+    if (e.persisted) resetTransition(true);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && !navTimer) {
+      const curtain = $(".page-transition");
+      if (curtain && curtain.classList.contains("active")) resetTransition(true);
+    }
+  });
+
   applyTheme(prefs.get("theme", "light"));
   applyDir(prefs.get("dir", "ltr"));
 
@@ -181,15 +297,41 @@
       return;
     }
     const link = e.target.closest('a[href$=".html"]');
-    if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey && link.target !== "_blank") {
+    if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && link.target !== "_blank" && !link.hasAttribute("download")) {
       const url = link.getAttribute("href");
-      if (url === location.pathname.split("/").pop()) return;
+      if (!url || url === location.pathname.split("/").pop()) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       e.preventDefault();
-      const curtain = $(".page-transition");
-      if (curtain) {
-        curtain.classList.add("active");
-        setTimeout(() => { location.href = url; }, 480);
-      } else { location.href = url; }
+      if (navTimer) return;
+      const curtain = ensureTransitionLayer();
+      resetTransition(true);
+      const file = url.split("/").pop().split("?")[0].split("#")[0];
+      const meta = pageMap[file] || { name: (link.textContent || "").trim() || "LiftCare", floor: "01" };
+      const destEl = $(".lt-dest", curtain);
+      const floorEl = $(".lt-floor", curtain);
+      if (destEl) destEl.textContent = meta.name;
+      if (floorEl) {
+        const curFile = location.pathname.split("/").pop() || "index.html";
+        const startNum = parseInt((pageMap[curFile] || {}).floor || "01", 10);
+        const endNum = parseInt(meta.floor, 10);
+        const steps = 6;
+        let step = 0;
+        floorEl.textContent = String(startNum).padStart(2, "0");
+        clearInterval(floorTimer);
+        floorTimer = setInterval(() => {
+          step++;
+          const cur = Math.round(startNum + ((endNum - startNum) * step) / steps);
+          floorEl.textContent = String(cur).padStart(2, "0");
+          if (step >= steps) clearInterval(floorTimer);
+        }, 72);
+      }
+      void curtain.offsetHeight;
+      curtain.classList.add("active");
+      navTimer = setTimeout(() => {
+        navTimer = null;
+        location.href = url;
+      }, 620);
+      safetyTimer = setTimeout(() => resetTransition(false), 3500);
     }
   });
 
