@@ -353,21 +353,28 @@
         if (toggle) toggle.setAttribute("aria-expanded", "false");
       }
     }
-    if (e.key === "ArrowRight" && $(".hero-slide")) nextSlide(1);
-    if (e.key === "ArrowLeft" && $(".hero-slide")) nextSlide(-1);
+    if (!e.target.closest("input, select, textarea")) {
+      if (e.key === "ArrowRight" && $(".hero-slide")) nextSlide(1);
+      if (e.key === "ArrowLeft" && $(".hero-slide")) nextSlide(-1);
+    }
   });
 
   let slideIndex = 0;
   let slideTimer;
-  function nextSlide(step) {
+  function setActiveSlide(nextIdx) {
     const slides = $$(".hero-slide");
     const dots = $$(".hero-dot");
     if (!slides.length) return;
-    slides[slideIndex].classList.remove("active");
-    if (dots[slideIndex]) dots[slideIndex].classList.remove("active");
-    slideIndex = (slideIndex + step + slides.length) % slides.length;
-    slides[slideIndex].classList.add("active");
-    if (dots[slideIndex]) dots[slideIndex].classList.add("active");
+    slideIndex = ((nextIdx % slides.length) + slides.length) % slides.length;
+    slides.forEach((s, idx) => {
+      const isActive = idx === slideIndex;
+      s.classList.toggle("active", isActive);
+      s.setAttribute("aria-hidden", isActive ? "false" : "true");
+    });
+    dots.forEach((d, idx) => d.classList.toggle("active", idx === slideIndex));
+  }
+  function nextSlide(step) {
+    setActiveSlide(slideIndex + step);
   }
   function startSlider() {
     if (!$$(".hero-slide").length) return;
@@ -380,19 +387,113 @@
     const dot = e.target.closest(".hero-dot");
     if (next || prev) { nextSlide(next ? 1 : -1); startSlider(); }
     if (dot) {
-      const slides = $$(".hero-slide");
-      $$(".hero-slide").forEach((s) => s.classList.remove("active"));
-      $$(".hero-dot").forEach((d) => d.classList.remove("active"));
-      slideIndex = $$(".hero-dot").indexOf(dot);
-      if (slides[slideIndex]) slides[slideIndex].classList.add("active");
-      dot.classList.add("active");
+      setActiveSlide($$(".hero-dot").indexOf(dot));
       startSlider();
     }
   });
   const heroEl = $(".hero");
   if (heroEl) {
+    setActiveSlide(0);
     heroEl.addEventListener("mouseenter", () => clearInterval(slideTimer));
     heroEl.addEventListener("mouseleave", startSlider);
+    heroEl.addEventListener("focusin", () => clearInterval(slideTimer));
+    heroEl.addEventListener("focusout", (e) => {
+      if (!heroEl.contains(e.relatedTarget)) startSlider();
+    });
+
+    // Slide 1: Interactive Smart Lift Twin Simulator
+    const twinCab = $(".twin-cab", heroEl);
+    const twinBtns = $$(".twin-fl-btn", heroEl);
+    const twinFlNum = $("[data-twin-floor]", heroEl);
+    const twinState = $("[data-twin-state]", heroEl);
+    const twinOffsets = { G: "6%", "12": "28%", "24": "52%", "40": "73%" };
+    let twinIdx = 2;
+    let twinAuto = null;
+    function moveTwin(fl, manual) {
+      if (!twinCab) return;
+      const order = ["G", "12", "24", "40"];
+      const prevFloor = parseInt(twinFlNum ? twinFlNum.textContent.replace(/\D/g, "") || "0" : "0", 10);
+      const nextFloor = fl === "G" ? 0 : parseInt(fl, 10);
+      twinCab.style.setProperty("--cab-y", twinOffsets[fl] || "52%");
+      twinBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-floor") === fl));
+      if (twinFlNum) twinFlNum.textContent = fl === "G" ? "0G" : fl;
+      if (twinState) {
+        if (nextFloor > prevFloor) twinState.textContent = "Ascending · 4.0 m/s";
+        else if (nextFloor < prevFloor) twinState.textContent = "Descending · 4.0 m/s";
+        else twinState.textContent = "Whisper Drive · 44 dB";
+      }
+      twinIdx = Math.max(0, order.indexOf(fl));
+      if (manual) {
+        clearInterval(twinAuto);
+        twinAuto = setInterval(() => {
+          twinIdx = (twinIdx + 1) % order.length;
+          moveTwin(order[twinIdx], false);
+        }, 3200);
+      }
+    }
+    if (twinCab && twinBtns.length) {
+      moveTwin("24", false);
+      twinBtns.forEach((b) => b.addEventListener("click", () => moveTwin(b.getAttribute("data-floor"), true)));
+      twinAuto = setInterval(() => {
+        const order = ["G", "12", "24", "40"];
+        twinIdx = (twinIdx + 1) % order.length;
+        moveTwin(order[twinIdx], false);
+      }, 3200);
+    }
+
+    // Slide 3: Interactive Modernization Mode Switcher
+    const careCard = $(".hero-card--care", heroEl);
+    const careTabs = $$(".care-tab", heroEl);
+    const careData = {
+      gen4: {
+        legacy: false,
+        ringOffset: "6",
+        uptime: "99.7%",
+        uptimeLabel: "Fleet Uptime",
+        uptimeSub: "+70% reliability gain",
+        dispatch: "< 15 min",
+        dispatchSub: "24/7 rapid response",
+        kpis: [["-40%", "Energy Cost"], ["12 Wks", "Phased Install"], ["10 Yrs", "Drive Warranty"]],
+        chips: ["Door Optics Active", "Redundant Braking", "Drive Regen Sync", "IoT Fault Alerts"]
+      },
+      legacy: {
+        legacy: true,
+        ringOffset: "28",
+        uptime: "86.4%",
+        uptimeLabel: "Legacy Uptime",
+        uptimeSub: "High mechanical wear",
+        dispatch: "~ 90 min",
+        dispatchSub: "Reactive call-outs",
+        kpis: [["+40%", "Power Draw"], ["Manual", "Audit Logs"], ["Expired", "OEM Parts"]],
+        chips: ["Relay Contactor", "Fixed AC Drive", "No Remote Logs", "Unplanned Stops"]
+      }
+    };
+    careTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const mode = tab.getAttribute("data-care-mode");
+        const d = careData[mode];
+        if (!d || !careCard) return;
+        careTabs.forEach((t) => t.classList.toggle("active", t === tab));
+        careCard.classList.toggle("is-legacy", d.legacy);
+        careCard.style.setProperty("--ring-offset", d.ringOffset);
+        const setTxt = (sel, val) => { const el = $(sel, careCard); if (el) el.textContent = val; };
+        setTxt("[data-care-uptime]", d.uptime);
+        setTxt("[data-care-uptime-label]", d.uptimeLabel);
+        setTxt("[data-care-uptime-sub]", d.uptimeSub);
+        setTxt("[data-care-dispatch]", d.dispatch);
+        setTxt("[data-care-dispatch-sub]", d.dispatchSub);
+        const kpiEls = $$(".care-kpi", careCard);
+        d.kpis.forEach(([v, l], idx) => {
+          if (!kpiEls[idx]) return;
+          $("strong", kpiEls[idx]).textContent = v;
+          $("span", kpiEls[idx]).textContent = l;
+        });
+        const chipEls = $$(".care-chip span", careCard);
+        d.chips.forEach((label, idx) => {
+          if (chipEls[idx]) chipEls[idx].textContent = label;
+        });
+      });
+    });
   }
 
   const revealer = new IntersectionObserver((entries) => {
