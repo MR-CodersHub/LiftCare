@@ -642,5 +642,162 @@
     });
   });
 
+  const stdDiagram = $("[data-std-diagram]");
+  if (stdDiagram) {
+    const stdSpecs = {
+      optics: { v1: "±0.8 mm", l1: "Leveling", v2: "43 dB", l2: "Acoustic" },
+      regen:  { v1: "94%",     l1: "Regen",    v2: "-40%",  l2: "Grid Draw" },
+      safety: { v1: "12 ms",   l1: "Brake",    v2: "Dual",  l2: "Redundancy" }
+    };
+    const stdVal1 = $("[data-std-val1]", stdDiagram);
+    const stdLbl1 = $("[data-std-lbl1]", stdDiagram);
+    const stdVal2 = $("[data-std-val2]", stdDiagram);
+    const stdLbl2 = $("[data-std-lbl2]", stdDiagram);
+    $$("[data-std-tab]", stdDiagram).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-std-tab");
+        const cfg = stdSpecs[key];
+        if (!cfg) return;
+        stdDiagram.setAttribute("data-std-focus", key);
+        $$("[data-std-tab]", stdDiagram).forEach((b) => b.classList.toggle("active", b === btn));
+        if (stdVal1) stdVal1.textContent = cfg.v1;
+        if (stdLbl1) stdLbl1.textContent = cfg.l1;
+        if (stdVal2) stdVal2.textContent = cfg.v2;
+        if (stdLbl2) stdLbl2.textContent = cfg.l2;
+      });
+    });
+  }
+
+  const escSection = $("[data-esc-section]");
+  if (escSection) {
+    const escModes = {
+      eco:     { dur: "2.5s",  speed: "0.20 m/s", flow: "4,200 /hr", power: "1.8 kW", badge: "Eco Standby · EN 115-1" },
+      nominal: { dur: "1.35s", speed: "0.50 m/s", flow: "6,750 /hr", power: "4.9 kW", badge: "Nominal · EN 115-1" },
+      express: { dur: "0.78s", speed: "0.75 m/s", flow: "9,000 /hr", power: "7.4 kW", badge: "Peak Express · EN 115-1" }
+    };
+    const speedEl = $("[data-esc-speed]", escSection);
+    const flowEl  = $("[data-esc-flow]", escSection);
+    const pwrEl   = $("[data-esc-power]", escSection);
+    const bdgEl   = $("[data-esc-state-badge]", escSection);
+    $$("[data-esc-mode]", escSection).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-esc-mode");
+        const cfg = escModes[key];
+        if (!cfg) return;
+        escSection.style.setProperty("--esc-dur", cfg.dur);
+        $$("[data-esc-mode]", escSection).forEach((b) => b.classList.toggle("active", b === btn));
+        if (speedEl) speedEl.textContent = cfg.speed;
+        if (flowEl)  flowEl.textContent  = cfg.flow;
+        if (pwrEl)   pwrEl.textContent   = cfg.power;
+        if (bdgEl)   bdgEl.textContent   = cfg.badge;
+      });
+    });
+  }
+
+  const sysKey = new URLSearchParams(location.search).get("system");
+  if (sysKey && navPath === "product-details.html") {
+    const systems = {
+      passenger: {
+        eyebrow: "Series 100 · Mobility collection",
+        h1: "Ascend <span class=\"gold\">Passenger Lift.</span>",
+        desc: "Whisper-quiet permanent-magnet traction and modular architectural cabin finishes engineered for daily commercial and residential traffic.",
+        splitTitle: "Quiet everyday ride.<br><span class=\"gold\">Balanced floor wait times.</span>",
+        splitDesc: "Low-inertia frequency drives deliver smooth acceleration, millimeter landing precision and up to 40% lower standby draw.",
+        img: "images/elevator-interior.jpg",
+        alt: "Ascend passenger elevator interior",
+        site: "Meridian Plaza, Munich",
+        bar: "88%",
+        metrics: [["1,000", "Kg capacity"], ["2.5", "m/s speed"], ["24", "Month warranty"]]
+      },
+      panoramic: {
+        eyebrow: "Series 200 · Signature collection",
+        h1: "Panorama <span class=\"gold\">Glass Lift.</span>",
+        desc: "A lift that gives back to the architecture. Full-height low-iron glass, a machine roomless drive and a cabin detailed like fine furniture.",
+        splitTitle: "Full-height glazing.<br><span class=\"gold\">Whisper-quiet drive.</span>",
+        splitDesc: "Bespoke observation cabins fabricated to complement curved and linear facades, paired with gearless permanent-magnet traction.",
+        img: "images/glass-elevator-tower-top.jpg",
+        alt: "Top of a glass elevator tower",
+        site: "The Atrium, Dubai",
+        bar: "92%",
+        metrics: [["1,600", "Kg capacity"], ["4.0", "m/s speed"], ["36", "Month warranty"]]
+      },
+      freight: {
+        eyebrow: "Series 300 · Heavy duty series",
+        h1: "Forge <span class=\"gold\">Freight Lift.</span>",
+        desc: "Reinforced steel deck construction, buffered guide rails and wide bi-parting gates built to handle continuous palletized logistics.",
+        splitTitle: "Built for extreme payload.<br><span class=\"gold\">Zero structural flex.</span>",
+        splitDesc: "Dual-ram hydraulic and heavy geared traction configurations calibrated for warehouses, cold rooms and loading bays.",
+        img: "images/freight-elevator.jpg",
+        alt: "Heavy duty freight elevator platform",
+        site: "Harbor Hub, Rotterdam",
+        bar: "96%",
+        metrics: [["5,000", "Kg capacity"], ["1.0", "m/s speed"], ["36", "Month warranty"]]
+      },
+      escalator: {
+        eyebrow: "Series 400 · Transit people flow",
+        h1: "Flowline <span class=\"gold\">Escalator.</span>",
+        desc: "Heavy-duty public and commercial escalators with adaptive VFD standby modes, anti-slip steps and laser comb-plate diagnostics.",
+        splitTitle: "Continuous flow.<br><span class=\"gold\">EN 115-1 safety truss.</span>",
+        splitDesc: "High-rigidity galvanized steel trusses and radar occupancy sensors cut idle power draw by over 35% in transit exchanges.",
+        img: "images/escalators-metro.jpg",
+        alt: "Transit escalators in a metro station",
+        site: "Northline Exchange, London",
+        bar: "95%",
+        metrics: [["1,000", "mm step width"], ["0.75", "m/s max speed"], ["9,000", "Passengers / hr"]]
+      },
+      hospital: {
+        eyebrow: "Series 500 · Healthcare precision",
+        h1: "CareLine <span class=\"gold\">Medical Lift.</span>",
+        desc: "Deep stretcher-compliant cabins with zero-jerk acceleration curves, antimicrobial stainless walls and hospital UPS priority homing.",
+        splitTitle: "Vibration-free ride.<br><span class=\"gold\">Priority emergency mode.</span>",
+        splitDesc: "Optical door curtains, automated UV cabin purge cycles and ±0.5 mm self-leveling protect rolling gurneys and surgical equipment.",
+        img: "images/elevator-hospital.jpg",
+        alt: "Hospital medical elevator cabin",
+        site: "St. Jude Medical Wing, Zurich",
+        bar: "94%",
+        metrics: [["2,500", "Kg capacity"], ["2.0", "m/s speed"], ["36", "Month warranty"]]
+      },
+      highspeed: {
+        eyebrow: "Series 600 · Express skyline",
+        h1: "Skyline <span class=\"gold\">High-Speed.</span>",
+        desc: "Aerodynamically shrouded express cabins and intelligent destination dispatch engineered for 40+ storey landmark towers.",
+        splitTitle: "Express vertical reach.<br><span class=\"gold\">Acoustic pressure control.</span>",
+        splitDesc: "Active roller guide dampening and AI group clustering slash lobby wait times during peak morning and evening peaks.",
+        img: "images/elevator-destination-control.jpg",
+        alt: "High-speed elevator destination control panel",
+        site: "Aurora Tower, Singapore",
+        bar: "98%",
+        metrics: [["2,000", "Kg capacity"], ["8.0", "m/s express"], ["48", "Month warranty"]]
+      }
+    };
+    const data = systems[sysKey];
+    if (data) {
+      const heroEyebrow = $(".hero-page .eyebrow");
+      const heroTitle = $(".hero-page h1");
+      const heroDesc = $(".hero-page p");
+      const splitH2 = $(".hero-split .split-copy h2");
+      const splitP = $(".hero-split .split-copy .lead");
+      const splitImg = $(".hero-split-media > img");
+      const splitSite = $(".hero-split-media .float-card strong");
+      const splitBar = $(".hero-split-media .float-card .bar i");
+      const metaItems = $$(".hero-split .hero-meta > div");
+      if (heroEyebrow) heroEyebrow.textContent = data.eyebrow;
+      if (heroTitle) heroTitle.innerHTML = data.h1;
+      if (heroDesc) heroDesc.textContent = data.desc;
+      if (splitH2) splitH2.innerHTML = data.splitTitle;
+      if (splitP) splitP.textContent = data.splitDesc;
+      if (splitImg) { splitImg.setAttribute("src", data.img); splitImg.setAttribute("alt", data.alt); }
+      if (splitSite) splitSite.textContent = data.site;
+      if (splitBar) splitBar.style.width = data.bar;
+      metaItems.forEach((box, idx) => {
+        if (!data.metrics[idx]) return;
+        const st = $("strong", box);
+        const sp = $("span", box);
+        if (st) st.textContent = data.metrics[idx][0];
+        if (sp) sp.textContent = data.metrics[idx][1];
+      });
+    }
+  }
+
   startSlider();
 })();

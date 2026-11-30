@@ -104,6 +104,7 @@ p { margin: 0; }
 .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--gold); }
 .eyebrow.light { color: var(--gold-light); }
 .eyebrow.center { justify-content: center; }
+.eyebrow.center::after { content: ""; width: 26px; height: 1px; background: var(--gold); }
 
 .display-xl { font-size: clamp(2.9rem, 6vw, 5.3rem); line-height: 1.02; letter-spacing: -0.055em; }
 .display-lg { font-size: clamp(2.4rem, 4.8vw, 4rem); line-height: 1.06; letter-spacing: -0.05em; }
@@ -112,7 +113,11 @@ p { margin: 0; }
 .lead { font-size: clamp(1rem, 1.25vw, 1.13rem); color: var(--text-muted); line-height: 1.85; }
 .section-head { max-width: 720px; margin-bottom: 54px; }
 .section-head.center { margin-inline: auto; text-align: center; }
+.section-head.center p { max-width: 600px; margin-inline: auto; }
 .section-head.split { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; max-width: none; }
+.section-head.split--center { align-items: center; }
+.section-head.split--center > div:first-child { max-width: 620px; }
+.section-head.split--center p:last-child { margin-bottom: 0; }
 .section-head.split > div:last-child { max-width: 400px; }
 .section-head h2 { margin-bottom: 18px; }
 .section-head p { color: var(--text-muted); }

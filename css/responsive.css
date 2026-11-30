@@ -31,6 +31,7 @@
   .product-grid { grid-template-columns: repeat(2, 1fr); }
   .service-grid.three { grid-template-columns: repeat(2, 1fr); }
   .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+  .esc-grid { grid-template-columns: 1fr; gap: 38px; }
   .pricing-grid { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
   .split-content { gap: 44px; }
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
@@ -117,6 +118,7 @@
   .logo-text strong { font-size: 18px; }
   .section-head { margin-bottom: 38px; }
   .section-head.split { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .section-head.split--center { align-items: flex-start; }
   .feature-grid, .product-grid, .service-grid, .service-grid.three, .testimonial-grid, .article-grid, .contact-grid, .quick-links, .info-strip, .timeline.horizontal { grid-template-columns: 1fr; }
   .team-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
   .split-content { grid-template-columns: 1fr; gap: 34px; }
@@ -130,6 +132,17 @@
   .gallery-grid { grid-auto-rows: 150px; gap: 12px; }
   .g-a, .g-b, .g-c, .g-d, .g-e, .g-f, .g-g, .g-h { grid-column: span 6; grid-row: span 2; }
   .g-c, .g-d, .g-e { grid-column: span 6; }
+  .gallery-grid--home { grid-auto-rows: 210px; }
+  .gallery-grid--home .g-a,
+  .gallery-grid--home .g-b,
+  .gallery-grid--home .g-c,
+  .gallery-grid--home .g-d,
+  .gallery-grid--home .g-e,
+  .gallery-grid--home .g-f { grid-column: span 6; grid-row: span 1; }
+  .std-hud { flex-direction: column; align-items: stretch; }
+  .std-metrics { justify-content: space-between; }
+  .esc-modes { flex-wrap: wrap; }
+  .esc-kpis { grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .before-after { grid-template-columns: 1fr; }
   .before-after figure { height: 280px; }
   .before-after .arrow-mid { top: 50%; }
@@ -182,6 +195,15 @@
   .display-lg { font-size: 2.2rem; }
   .gallery-grid { grid-auto-rows: 130px; }
   .g-a, .g-b, .g-c, .g-d, .g-e, .g-f, .g-g, .g-h { grid-column: span 12; }
+  .gallery-grid--home { grid-auto-rows: 220px; }
+  .gallery-grid--home .g-a,
+  .gallery-grid--home .g-b,
+  .gallery-grid--home .g-c,
+  .gallery-grid--home .g-d,
+  .gallery-grid--home .g-e,
+  .gallery-grid--home .g-f { grid-column: span 12; grid-row: span 1; }
+  .esc-kpis { grid-template-columns: 1fr; }
+  .esc-stage { padding: 18px 14px 16px; }
   .quick-links { grid-template-columns: 1fr; }
   .info-strip { grid-template-columns: 1fr; }
   .auth-panel { padding: 52px 22px; }
