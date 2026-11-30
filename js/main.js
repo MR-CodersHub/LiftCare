@@ -271,7 +271,10 @@
     if (tab) {
       const wrap = tab.closest("[data-tabs]");
       const name = tab.getAttribute("data-tab");
-      $$(".tab-btn", wrap).forEach((b) => b.classList.toggle("active", b === tab));
+      $$(".tab-btn", wrap).forEach((b) => {
+        b.classList.toggle("active", b === tab);
+        if (b.hasAttribute("aria-selected")) b.setAttribute("aria-selected", b === tab ? "true" : "false");
+      });
       $$(".tab-pane", wrap).forEach((p) => p.classList.toggle("active", p.getAttribute("data-panel") === name));
       return;
     }
@@ -797,6 +800,50 @@
         if (sp) sp.textContent = data.metrics[idx][1];
       });
     }
+  }
+
+  $$(".acc-item.open > .acc-body").forEach((b) => {
+    b.style.maxHeight = b.scrollHeight + "px";
+  });
+
+  const dspSection = $("[data-dsp-section]");
+  if (dspSection) {
+    const dspModes = {
+      peak:     { speed: "1",    wait: "16 sec", db: "42 dB", regen: "+38%", cars: "4 / 4 Sync",     g: "0.03 m/s² Lateral Jerk",   badge: "Morning Peak · AI Clustered" },
+      balanced: { speed: "0.78", wait: "11 sec", db: "40 dB", regen: "+42%", cars: "3 / 4 Adaptive", g: "0.02 m/s² Ultra-Smooth",  badge: "Midday Flow · Eco Balance" },
+      evening:  { speed: "1.28", wait: "14 sec", db: "44 dB", regen: "+36%", cars: "4 / 4 Express",  g: "0.04 m/s² Down-Peak Lock", badge: "Evening Express · High Rate" }
+    };
+    const wEl = $("[data-dsp-wait]", dspSection);
+    const dEl = $("[data-dsp-db]", dspSection);
+    const rEl = $("[data-dsp-regen]", dspSection);
+    const cEl = $("[data-dsp-cars]", dspSection);
+    const gEl = $("[data-dsp-g]", dspSection);
+    const bEl = $("[data-dsp-badge]", dspSection);
+    $$("[data-dsp-mode]", dspSection).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cfg = dspModes[btn.getAttribute("data-dsp-mode")];
+        if (!cfg) return;
+        dspSection.style.setProperty("--dsp-speed", cfg.speed);
+        $$("[data-dsp-mode]", dspSection).forEach((b) => b.classList.toggle("active", b === btn));
+        if (wEl) wEl.textContent = cfg.wait;
+        if (dEl) dEl.textContent = cfg.db;
+        if (rEl) rEl.textContent = cfg.regen;
+        if (cEl) cEl.textContent = cfg.cars;
+        if (gEl) gEl.textContent = cfg.g;
+        if (bEl) bEl.textContent = cfg.badge;
+      });
+    });
+  }
+
+  const pathSteps = $$("[data-path-step]");
+  if (pathSteps.length) {
+    pathSteps.forEach((card) => {
+      card.addEventListener("click", () => {
+        const wasActive = card.classList.contains("is-active");
+        pathSteps.forEach((c) => c.classList.remove("is-active"));
+        if (!wasActive) card.classList.add("is-active");
+      });
+    });
   }
 
   startSlider();

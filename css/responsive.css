@@ -32,6 +32,9 @@
   .service-grid.three { grid-template-columns: repeat(2, 1fr); }
   .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
   .esc-grid { grid-template-columns: 1fr; gap: 38px; }
+  .h2-stage-card, .h2-dispatch-grid, .h2-faq-grid, .h2-emg-console { grid-template-columns: 1fr; gap: 30px; }
+  .h2-path-grid { grid-template-columns: repeat(2, 1fr); }
+  .h2-path-rail { display: none; }
   .pricing-grid { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
   .split-content { gap: 44px; }
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
@@ -204,6 +207,16 @@
   .gallery-grid--home .g-f { grid-column: span 12; grid-row: span 1; }
   .esc-kpis { grid-template-columns: 1fr; }
   .esc-stage { padding: 18px 14px 16px; }
+  .h2-stage-card { padding: 18px; gap: 22px; }
+  .h2-stage-media { height: 290px; }
+  .h2-stage-hud { flex-wrap: wrap; gap: 8px; padding: 11px 13px; }
+  .h2-stage-kpis { grid-template-columns: 1fr; }
+  .h2-dsp-kpis { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .h2-faq-slas { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .h2-path-grid { grid-template-columns: 1fr; }
+  .h2-faq-list .acc-item { padding: 0 18px; }
+  .h2-emg-console { padding: 28px 20px; gap: 22px; }
+  .h2-emg-action { padding: 20px 18px; }
   .quick-links { grid-template-columns: 1fr; }
   .info-strip { grid-template-columns: 1fr; }
   .auth-panel { padding: 52px 22px; }
