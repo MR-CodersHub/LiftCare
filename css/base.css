@@ -244,10 +244,21 @@ p { margin: 0; }
 
 .page-progress { position: fixed; top: 0; inset-inline-start: 0; height: 3px; background: var(--gold-grad); z-index: 80; width: 0; transition: width .1s linear; }
 
-.breadcrumb { display: flex; align-items: center; gap: 10px; font-size: 12px; color: rgba(255,255,255,.58); margin-bottom: 26px; }
-.breadcrumb a:hover { color: var(--gold); }
-.breadcrumb span.sep { opacity: .5; }
-.breadcrumb strong { color: var(--gold-light); font-weight: 600; }
+.breadcrumb { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-muted); margin-bottom: 26px; }
+.breadcrumb a { color: var(--text); font-weight: 500; transition: color .2s; }
+.breadcrumb a:hover { color: #1B7582; }
+.breadcrumb span.sep { opacity: .55; }
+.breadcrumb strong { color: #1B7582; font-weight: 600; }
+[data-theme="dark"] .breadcrumb a:hover,
+[data-theme="dark"] .breadcrumb strong { color: var(--cyan); }
+.hero-page .breadcrumb,
+.section-dark .breadcrumb { color: rgba(255,255,255,.68); }
+.hero-page .breadcrumb a,
+.section-dark .breadcrumb a { color: rgba(255,255,255,.88); }
+.hero-page .breadcrumb a:hover,
+.hero-page .breadcrumb strong,
+.section-dark .breadcrumb a:hover,
+.section-dark .breadcrumb strong { color: var(--gold-light); }
 
 .footer { background: var(--midnight-deep); color: rgba(255,255,255,.72); }
 .footer-top { padding-block: 88px 68px; display: grid; grid-template-columns: 1.35fr 0.95fr 1.1fr 1.5fr; gap: 44px; align-items: start; }

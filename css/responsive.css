@@ -76,6 +76,9 @@
 @media (max-width: 768px) {
   .section { padding-block: 70px; }
   .section-sm { padding-block: 54px; }
+  .hero-page { height: 310px; padding-block: 36px; }
+  .hero-page h1, .hero-page .display-lg, .hero-page .display-md { font-size: clamp(1.75rem, 6.2vw, 2.35rem); }
+  .hero-page p, .hero-page .lead { font-size: 14.5px; margin-top: 12px; }
   .hero .container { width: min(100% - 92px, var(--container)); }
   .hero-grid { padding-block: 38px 68px; gap: 24px; }
   .hero-title { font-size: clamp(1.95rem, 8.2vw, 3rem); }
