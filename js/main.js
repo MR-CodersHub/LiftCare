@@ -846,5 +846,47 @@
     });
   }
 
+  const abJourney = $("[data-ab-journey]");
+  if (abJourney) {
+    const abEras = {
+      "1988": { idx: "Milestone 01 / 06", tag: "Foundation",            title: "The first workshop",       desc: "LiftCare was established with a precision machine shop dedicated to quiet hydraulic lifts for architectural residences and boutique galleries.", metric: "6 Founder Engineers" },
+      "1997": { idx: "Milestone 02 / 06", tag: "Skyline Expansion",     title: "Into high-rise traction",  desc: "Our first permanent-magnet gearless traction core went live inside a 24-storey commercial tower, establishing our high-rise division.",    metric: "24-Storey Milestone" },
+      "2006": { idx: "Milestone 03 / 06", tag: "Lifecycle Division",    title: "24/7 Service network",     desc: "Launched round-the-clock regional field response teams and structured Annual Maintenance Contracts across four hubs.",                    metric: "4 Regional Hubs" },
+      "2015": { idx: "Milestone 04 / 06", tag: "Architectural Signature",title: "Scenic glass collection",  desc: "Partnered with international architects to unveil frameless low-iron structural glass cabins engineered as focal points in civic spaces.",   metric: "360° Structural Glass" },
+      "2022": { idx: "Milestone 05 / 06", tag: "Connected Fleet",       title: "IoT predictive care",      desc: "Deployed real-time thermal, acoustic and door-cycle diagnostics across installed shafts to prevent unscheduled downtime weeks ahead.",     metric: "99.7% Fleet Uptime" },
+      "2026": { idx: "Milestone 06 / 06", tag: "Net-Zero Drives",       title: "Regenerative standard",    desc: "Regenerative power-recovery drives became standard hardware across every new commercial, transit and hospitality installation.",           metric: "94% Drive Efficiency" }
+    };
+    const spotIdx = $("[data-j-spot-index]", abJourney);
+    const spotTag = $("[data-j-spot-tag]", abJourney);
+    const spotYr = $("[data-j-spot-year]", abJourney);
+    const spotTitle = $("[data-j-spot-title]", abJourney);
+    const spotDesc = $("[data-j-spot-desc]", abJourney);
+    const spotMetric = $("[data-j-spot-metric]", abJourney);
+    const selectEra = (yr) => {
+      const cfg = abEras[yr];
+      if (!cfg) return;
+      $$("[data-j-year]", abJourney).forEach((b) => b.classList.toggle("active", b.getAttribute("data-j-year") === yr));
+      $$("[data-j-card]", abJourney).forEach((c) => c.classList.toggle("active", c.getAttribute("data-j-card") === yr));
+      if (spotIdx) spotIdx.textContent = cfg.idx;
+      if (spotTag) spotTag.textContent = cfg.tag;
+      if (spotYr) spotYr.textContent = yr;
+      if (spotTitle) spotTitle.textContent = cfg.title;
+      if (spotDesc) spotDesc.textContent = cfg.desc;
+      if (spotMetric) spotMetric.textContent = cfg.metric;
+    };
+    $$("[data-j-year]", abJourney).forEach((b) => b.addEventListener("click", () => selectEra(b.getAttribute("data-j-year"))));
+    $$("[data-j-card]", abJourney).forEach((c) => {
+      c.addEventListener("click", () => selectEra(c.getAttribute("data-j-card")));
+      c.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectEra(c.getAttribute("data-j-card")); }
+      });
+    });
+  }
+
+  $$(".ab-team-media img").forEach((img) => {
+    if (img.complete && img.naturalWidth === 0) img.style.display = "none";
+    img.addEventListener("error", () => { img.style.display = "none"; });
+  });
+
   startSlider();
 })();
