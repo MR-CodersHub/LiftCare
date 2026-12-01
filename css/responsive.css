@@ -20,23 +20,24 @@
   .menu-toggle { display: flex; }
 }
 
-@media (max-width: 992px) {
+@media (max-width: 1024px) {
   .section { padding-block: 84px; }
   .container, .container-wide, .container-narrow, .hero .container { width: min(100% - 36px, var(--container)); }
+  .section > .container > *, .cta-band > *, .pj-cta-band > *, .h2-faq-grid > *, .h2-emg-console > * { min-width: 0; }
   .topbar-list a:nth-child(n+3) { display: none; }
   .nav-links { display: none; }
   .navbar .btn-navy { display: none; }
   .menu-toggle { display: flex; }
-  .feature-grid { grid-template-columns: repeat(2, 1fr); }
-  .product-grid { grid-template-columns: repeat(2, 1fr); }
-  .service-grid.three { grid-template-columns: repeat(2, 1fr); }
-  .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
-  .esc-grid { grid-template-columns: 1fr; gap: 38px; }
-  .h2-stage-card, .h2-dispatch-grid, .h2-faq-grid, .h2-emg-console, .ab-journey-stage, .pr-mat-grid, .pr-cfg-grid, .pdp-showcase-grid, .srv-iot-grid, .srv-avail-grid, .sd-care-grid, .sd-book-grid, .pj-case-grid, .pc-calc-box, .bl-feat-card, .bl-ref-grid, .bd-article-grid, .bd-pipe-stage, .ct-enq-grid, .ct-map-grid { grid-template-columns: 1fr; gap: 30px; }
-  .ct-chan-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .testimonial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .esc-grid { grid-template-columns: minmax(0, 1fr); gap: 38px; }
+  .h2-stage-card, .h2-dispatch-grid, .h2-faq-grid, .h2-emg-console, .ab-journey-stage, .pr-mat-grid, .pr-cfg-grid, .pdp-showcase-grid, .srv-iot-grid, .srv-avail-grid, .sd-care-grid, .sd-book-grid, .pj-case-grid, .pc-calc-box, .bl-feat-card, .bl-ref-grid, .bd-article-grid, .bd-pipe-stage, .ct-enq-grid, .ct-map-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .ct-chan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bd-aside { position: static; }
-  .bd-pipe-track { grid-template-columns: repeat(3, 1fr); }
-  .h2-path-grid, .ab-cert-grid, .pdp-spec-grid, .srv-disc-grid, .srv-proc-grid, .sd-cycle-grid, .sd-rel-grid, .pj-grid, .pj-sector-grid, .bl-grid { grid-template-columns: repeat(2, 1fr); }
+  .bd-pipe-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .h2-path-grid, .ab-cert-grid, .pdp-spec-grid, .srv-disc-grid, .srv-proc-grid, .sd-cycle-grid, .sd-rel-grid, .pj-grid, .pj-sector-grid, .bl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .h2-path-rail, .srv-proc-rail { display: none; }
   .ab-val-grid { grid-template-columns: repeat(2, 1fr); }
   .ab-journey-rail { grid-template-columns: repeat(3, 1fr); }
@@ -233,7 +234,13 @@
   .pr-cfg-panel, .pr-cfg-stage, .srv-iot-stage, .srv-avail-card, .sd-care-stage, .sd-book-card, .pj-case-panel, .pj-cta-band, .pc-calc-box, .pc-calc-stage, .bl-feat-body, .bl-ref-stage, .bd-prose-card, .bd-pipe-stage, .bd-take-card, .ct-enq-side, .ct-form-card { padding: 22px 18px; }
   .bl-feat-media { min-height: 280px; }
   .pdp-media-frame, .srv-avail-frame { height: 320px; }
-  .pdp-actions .btn, .srv-avail-actions .btn, .pj-cta-actions .btn, .st-actions .btn { width: 100%; }
+  .btn { max-width: 100%; white-space: normal; text-align: center; height: auto; min-height: 46px; padding: 11px 18px; line-height: 1.3; }
+  .btn-sm { min-height: 40px; padding: 8px 14px; }
+  .filter-bar { flex-wrap: wrap; gap: 6px; }
+  .filter-btn { flex: 1 1 auto; text-align: center; }
+  .hero .container { width: min(100% - 76px, var(--container)); }
+  .h2-hero-copy h1, .hero-page h1, .st-title { word-break: break-word; overflow-wrap: break-word; }
+  .pdp-actions .btn, .srv-avail-actions .btn, .pj-cta-actions .btn, .st-actions .btn, .hero-actions .btn { width: 100%; }
   .st-cd-grid { grid-template-columns: repeat(2, minmax(0, 130px)); }
   .st-search { height: 50px; padding-left: 14px; }
   .st-search button { height: 40px; padding: 0 18px; }
@@ -251,6 +258,27 @@
   .toast { min-width: 0; max-width: none; }
 }
 
+@media (max-width: 480px) {
+  .container, .container-wide, .container-narrow { width: min(100% - 24px, var(--container)); }
+  .hero .container { width: min(100% - 64px, var(--container)); }
+  .section { padding-block: 56px; }
+  .section-sm { padding-block: 42px; }
+  .hero-page { height: auto; min-height: 280px; padding-block: 36px; }
+  .hero-page h1, .hero-page .display-lg, .hero-page .display-md { font-size: clamp(1.55rem, 6.8vw, 2rem); }
+  .display-lg { font-size: clamp(1.65rem, 7.2vw, 2.1rem); }
+  .display-md { font-size: clamp(1.45rem, 6.2vw, 1.85rem); }
+  .stat-grid, .h2-dsp-kpis, .h2-faq-slas, .team-grid, .bd-sig-tabs { grid-template-columns: minmax(0, 1fr); }
+  .stat-item { border-inline-end: none; border-bottom: 1px solid var(--line); }
+  .stat-item:last-child { border-bottom: none; }
+  .ab-journey-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ab-j-tab { padding: 12px 10px; }
+  .st-stage { padding: 36px 16px; }
+  .st-inner { width: 100%; min-width: 0; }
+  .h2-faq-card, .ct-chan-card, .ab-val-card, .ab-cert-card { padding: 20px 16px; }
+  .bd-prose-card, .bl-feat-body, .cta-band, .pj-cta-band, .form-card { padding: 22px 16px; }
+  .footer-newsletter form { flex-direction: row; align-items: stretch; }
+}
+
 @media (max-width: 380px) {
   .navbar-inner { gap: 6px; }
   .logo { gap: 7px; }
@@ -264,6 +292,20 @@
   .nav-dir-btn { min-width: 36px; padding: 0 7px; font-size: 9.5px; }
   .menu-toggle { width: 34px; height: 34px; gap: 4px; }
   .menu-toggle span { width: 17px; }
+}
+
+@media (max-width: 360px) {
+  .ab-journey-rail { grid-template-columns: minmax(0, 1fr); }
+  .hero .container { width: min(100% - 56px, var(--container)); }
+  .hero-arrow { width: 28px; height: 28px; }
+  .hero-prev { inset-inline-start: 4px; }
+  .hero-next { inset-inline-end: 4px; }
+  .btn { font-size: 11.5px; letter-spacing: .03em; padding: 10px 14px; }
+  .st-404-num { font-size: 64px; }
+  .st-search { height: 48px; padding: 4px 4px 4px 12px; gap: 6px; }
+  .st-search button { height: 38px; padding: 0 14px; font-size: 12px; }
+  .st-cd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: 288px; }
+  .topbar-inner { gap: 8px; font-size: 10.5px; }
 }
 
 [dir="rtl"] .hero-slide::after,
