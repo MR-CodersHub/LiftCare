@@ -233,7 +233,10 @@
   .pr-cfg-panel, .pr-cfg-stage, .srv-iot-stage, .srv-avail-card, .sd-care-stage, .sd-book-card, .pj-case-panel, .pj-cta-band, .pc-calc-box, .pc-calc-stage, .bl-feat-body, .bl-ref-stage, .bd-prose-card, .bd-pipe-stage, .bd-take-card, .ct-enq-side, .ct-form-card { padding: 22px 18px; }
   .bl-feat-media { min-height: 280px; }
   .pdp-media-frame, .srv-avail-frame { height: 320px; }
-  .pdp-actions .btn, .srv-avail-actions .btn, .pj-cta-actions .btn { width: 100%; }
+  .pdp-actions .btn, .srv-avail-actions .btn, .pj-cta-actions .btn, .st-actions .btn { width: 100%; }
+  .st-cd-grid { grid-template-columns: repeat(2, minmax(0, 130px)); }
+  .st-search { height: 50px; padding-left: 14px; }
+  .st-search button { height: 40px; padding: 0 18px; }
   .quick-links { grid-template-columns: 1fr; }
   .info-strip { grid-template-columns: 1fr; }
   .auth-panel { padding: 52px 22px; }

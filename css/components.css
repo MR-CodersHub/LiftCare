@@ -6509,5 +6509,265 @@ input[type="range"] { accent-color: var(--gold); }
   background: var(--bg);
 }
 
+/* =========================================================
+   STANDALONE 404 & MAINTENANCE STAGE (.st-*)
+   ========================================================= */
+.st-stage {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 48px 24px;
+  overflow: hidden;
+  background: #07111e;
+  color: #fff;
+  text-align: center;
+}
+.st-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  filter: brightness(.38) saturate(.68) contrast(1.08);
+  transform: scale(1.04);
+  animation: stSlowZoom 28s ease-in-out infinite alternate;
+}
+@keyframes stSlowZoom {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.1); }
+}
+.st-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(640px 420px at 50% 42%, rgba(7, 17, 30, .42), rgba(7, 17, 30, .82) 72%),
+              linear-gradient(180deg, rgba(7, 17, 30, .68) 0%, rgba(7, 17, 30, .48) 50%, rgba(7, 17, 30, .9) 100%);
+  pointer-events: none;
+}
+.st-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.st-inner {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 680px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: stFadeUp .7s var(--ease) both;
+}
+@keyframes stFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.st-404-num {
+  font-family: var(--font-display);
+  font-size: clamp(76px, 11vw, 128px);
+  font-weight: 800;
+  line-height: .94;
+  letter-spacing: -.04em;
+  margin-bottom: 14px;
+  background: linear-gradient(135deg, #F4D292 0%, #D99B4E 55%, #C5A36A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 12px 32px rgba(197, 163, 106, .26));
+}
+.st-maint-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+  background: var(--gold-grad);
+  color: #142A43;
+  box-shadow: 0 12px 30px rgba(197, 163, 106, .34), 0 0 0 9px rgba(197, 163, 106, .14);
+  animation: stPulseRing 3.2s ease-in-out infinite;
+}
+@keyframes stPulseRing {
+  0%, 100% { box-shadow: 0 12px 30px rgba(197, 163, 106, .34), 0 0 0 8px rgba(197, 163, 106, .12); }
+  50% { box-shadow: 0 14px 36px rgba(197, 163, 106, .46), 0 0 0 14px rgba(197, 163, 106, .2); }
+}
+.st-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+.st-eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+.st-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.4vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  color: #fff;
+  margin: 12px 0 14px;
+}
+.st-title .st-accent {
+  color: var(--gold-light);
+}
+.st-lead {
+  max-width: 54ch;
+  font-size: 15px;
+  line-height: 1.66;
+  color: rgba(255, 255, 255, .78);
+  margin: 0 auto 28px;
+}
+.st-search {
+  width: 100%;
+  max-width: 470px;
+  height: 54px;
+  padding: 5px 5px 5px 18px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .38);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.st-search svg {
+  flex-shrink: 0;
+  color: #64748B;
+}
+.st-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #0F172A;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+}
+.st-search input::placeholder {
+  color: #64748B;
+}
+.st-search button {
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: none;
+  background: var(--gold-grad);
+  color: #142A43;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform .25s, box-shadow .25s;
+}
+.st-search button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(197, 163, 106, .38);
+}
+.st-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.st-cd-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(84px, 106px));
+  gap: 12px;
+  margin: 0 auto 26px;
+  justify-content: center;
+}
+.st-cd-card {
+  padding: 16px 12px;
+  border-radius: 14px;
+  background: rgba(15, 29, 46, .64);
+  border: 1px solid rgba(255, 255, 255, .16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .28);
+}
+.st-cd-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 800;
+  color: var(--gold-light);
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+.st-cd-card span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .66);
+  margin-top: 6px;
+}
+.st-progress-track {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  overflow: hidden;
+  margin: 0 auto 12px;
+}
+.st-progress-fill {
+  height: 100%;
+  width: 68%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cyan), var(--gold-light));
+  box-shadow: 0 0 14px rgba(197, 163, 106, .48);
+  position: relative;
+  overflow: hidden;
+}
+.st-progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
+  animation: stBarShimmer 2.4s ease-in-out infinite;
+}
+@keyframes stBarShimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.st-window-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, .66);
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-bg, .st-inner, .st-maint-icon, .st-progress-fill::after { animation: none; }
+}
+
+
 
 

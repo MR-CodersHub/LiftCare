@@ -319,10 +319,36 @@
       }
       return;
     }
+    const runSiteSearch = () => {
+      const q = (($("#siteSearch") || {}).value || "").trim().toLowerCase();
+      if (!q) {
+        toast("Enter a keyword such as Products, Pricing, Services, or Contact.", "error", "Search");
+        return;
+      }
+      const routes = [
+        [/home|overview/, "index.html"],
+        [/about|team|practice|story/, "about.html"],
+        [/product|elevator|escalator|cabin|scenic|freight|panorama/, "products.html"],
+        [/service|repair|modern|inspection|amc|care/, "services.html"],
+        [/project|portfolio|case|airport|tower/, "projects.html"],
+        [/price|pricing|cost|quote|plan|estimate/, "pricing.html"],
+        [/blog|article|insight|news|code/, "blog.html"],
+        [/contact|support|engineer|phone|email|location|map/, "contact.html"],
+        [/sitemap|directory|pages/, "sitemap.html"],
+        [/login|portal|sign in/, "login.html"],
+        [/signup|register/, "signup.html"]
+      ];
+      const match = routes.find(([rx]) => rx.test(q));
+      if (match) {
+        window.location.href = match[1];
+      } else {
+        toast(`No exact route found for "${q}" — try Products, Services, Pricing, or Sitemap.`, "", "Search");
+      }
+    };
     const searchBtn = e.target.closest("#searchSubmit");
     if (searchBtn) {
-      const q = ($("#siteSearch") || {}).value || "";
-      toast(q.trim() ? 'Searching for "' + q.trim() + '" — try the quick links below.' : "Enter a keyword to search the site.", q.trim() ? "" : "error", "Search");
+      e.preventDefault();
+      runSiteSearch();
       return;
     }
     if (e.target.closest("[data-observe]")) {
@@ -2214,6 +2240,38 @@
         if (linkEl) linkEl.setAttribute("href", cfg.mapsUrl);
       });
     });
+  }
+
+  $$("[data-st-search]").forEach((form) => {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const btn = $("#searchSubmit", form);
+      if (btn) btn.click();
+    });
+  });
+
+  const maintCd = $("[data-maint-countdown]");
+  if (maintCd) {
+    let remaining = (17 * 3600) + (18 * 60) + 37;
+    const dEl = $("[data-cd-days]", maintCd);
+    const hEl = $("[data-cd-hours]", maintCd);
+    const mEl = $("[data-cd-mins]", maintCd);
+    const sEl = $("[data-cd-secs]", maintCd);
+    const renderCd = () => {
+      const d = Math.floor(remaining / 86400);
+      const h = Math.floor((remaining % 86400) / 3600);
+      const m = Math.floor((remaining % 3600) / 60);
+      const s = remaining % 60;
+      if (dEl) dEl.textContent = String(d).padStart(2, "0");
+      if (hEl) hEl.textContent = String(h).padStart(2, "0");
+      if (mEl) mEl.textContent = String(m).padStart(2, "0");
+      if (sEl) sEl.textContent = String(s).padStart(2, "0");
+    };
+    renderCd();
+    setInterval(() => {
+      remaining = remaining > 0 ? remaining - 1 : 0;
+      renderCd();
+    }, 1000);
   }
 
   startSlider();
