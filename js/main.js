@@ -2152,5 +2152,69 @@
     }
   }
 
+  const ctMap = $("[data-ct-map]");
+  if (ctMap) {
+    const hubs = {
+      ny: {
+        badge: "Global Headquarters · New York",
+        coords: "40.7575° N, 73.9822° W",
+        title: "New York HQ · Americas Engineering Desk",
+        addr: "1180 Avenue of the Americas, New York, NY 10036 · care@liftcare.com",
+        embed: "https://maps.google.com/maps?q=1180+Avenue+of+the+Americas,+New+York,+NY+10036&t=&z=14&ie=UTF8&iwloc=&output=embed",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=1180+Avenue+of+the+Americas+New+York+NY+10036"
+      },
+      ldn: {
+        badge: "European Hub · London",
+        coords: "51.5113° N, 0.0836° W",
+        title: "London Hub · UK & Europe Engineering",
+        addr: "24 Fenchurch Street, London EC3M 3BY · uk@liftcare.com",
+        embed: "https://maps.google.com/maps?q=24+Fenchurch+Street,+London+EC3M+3BY&t=&z=14&ie=UTF8&iwloc=&output=embed",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=24+Fenchurch+Street+London+EC3M+3BY"
+      },
+      sgp: {
+        badge: "Asia-Pacific Hub · Singapore",
+        coords: "1.2789° N, 103.8515° E",
+        title: "Singapore Hub · APAC High-Rise Systems",
+        addr: "8 Marina View, Singapore 018960 · apac@liftcare.com",
+        embed: "https://maps.google.com/maps?q=8+Marina+View,+Singapore+018960&t=&z=14&ie=UTF8&iwloc=&output=embed",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=8+Marina+View+Singapore+018960"
+      },
+      dxb: {
+        badge: "Middle East Hub · Dubai",
+        coords: "25.2176° N, 55.2825° E",
+        title: "Dubai Hub · MENA Tower Modernization",
+        addr: "Level 14, Emirates Tower, Dubai · mena@liftcare.com",
+        embed: "https://maps.google.com/maps?q=Emirates+Towers,+Sheikh+Zayed+Rd,+Dubai&t=&z=14&ie=UTF8&iwloc=&output=embed",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Emirates+Towers+Dubai"
+      }
+    };
+    const badgeEl = $("[data-ct-map-badge]", ctMap);
+    const coordsEl = $("[data-ct-map-coords]", ctMap);
+    const iframeEl = $("[data-ct-map-frame]", ctMap);
+    const titleEl = $("[data-ct-map-title]", ctMap);
+    const addrEl = $("[data-ct-map-addr]", ctMap);
+    const linkEl = $("[data-ct-map-link]", ctMap);
+    $$("[data-ct-hub]", ctMap).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cfg = hubs[btn.getAttribute("data-ct-hub")];
+        if (!cfg) return;
+        $$("[data-ct-hub]", ctMap).forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        if (badgeEl) badgeEl.textContent = cfg.badge;
+        if (coordsEl) coordsEl.textContent = cfg.coords;
+        if (iframeEl) {
+          iframeEl.setAttribute("src", cfg.embed);
+          iframeEl.setAttribute("title", cfg.title);
+        }
+        if (titleEl) titleEl.textContent = cfg.title;
+        if (addrEl) addrEl.textContent = cfg.addr;
+        if (linkEl) linkEl.setAttribute("href", cfg.mapsUrl);
+      });
+    });
+  }
+
   startSlider();
 })();
