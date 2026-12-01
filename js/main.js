@@ -1427,5 +1427,92 @@
     });
   }
 
+  const blRef = $("[data-bl-ref]");
+  if (blRef) {
+    const specs = {
+      en81: {
+        badge: "EN 81-20 & EN 81-50 · Passenger Lifts",
+        title: "Full shaft clearance, barrier strength & UCM braking.",
+        desc: "Europe's core lift safety standard governs pit refuge volumes, car door mechanical strength, dual-circuit safety gear, and unintended car movement (UCM) prevention.",
+        kpis: [["15 kW", "Door impact rating"], ["1.0 s", "UCM brake trigger"], ["5,000 N", "Car apron rigidity"]],
+        rules: [
+          "Refuge spaces of 0.5 × 0.7 × 1.0 m enforced in pit and headroom zones",
+          "Dual independent brake calipers verified for unintended car travel away from landing",
+          "Laminated safety glass required for panoramic cars and landing glazed panels"
+        ],
+        scope: "Applicable to: <strong>Residential, Commercial &amp; Scenic Passenger Lifts</strong>",
+        href: "service-details.html?service=modernization",
+        cta: "Explore compliance upgrades"
+      },
+      en115: {
+        badge: "EN 115-1 · Escalators & Moving Walks",
+        title: "Step-chain monitoring, comb impact & skirt brush geometry.",
+        desc: "Transit and retail escalators run continuously under dynamic crowd loads. EN 115-1 mandates redundant speed supervision, skirt deflectors, and auxiliary stopping distance.",
+        kpis: [["0.50 m/s", "Nominal transit speed"], ["900–1000 mm", "Pallet / step widths"], ["1.2 s", "Max auxiliary brake stop"]],
+        rules: [
+          "Missing step / pallet optical sensors halt drive before landing entry",
+          "Compliant skirt deflector brushes prevent footwear entrapment along side panels",
+          "Automatic handrail speed synchronization triggers within ±15% slip deviation"
+        ],
+        scope: "Applicable to: <strong>Airports, Metro Stations &amp; Retail Atriums</strong>",
+        href: "service-details.html?service=escalator",
+        cta: "View escalator engineering"
+      },
+      iso25745: {
+        badge: "ISO 25745-2 · Energy Classification",
+        title: "Class A efficiency through regenerative drives & standby sleep.",
+        desc: "Evaluates running energy per cycle alongside idle controller, shaft lighting, and cabin standby draw so facility teams can verify Net-Zero green building credits.",
+        kpis: [["Class A", "Highest rating tier"], ["-42%", "Regenerative recovery"], ["< 50 W", "Deep-idle draw"]],
+        rules: [
+          "Permanent-magnet gearless machines eliminate gearbox oil drag and heat dissipation",
+          "Auto-dimming LED cabin fixtures and fan shutdown after 5 minutes idle",
+          "Harmonic-filtered 4-quadrant drives feed clean regenerative power to building grid"
+        ],
+        scope: "Applicable to: <strong>LEED, BREEAM &amp; IGBC Net-Zero Buildings</strong>",
+        href: "products.html",
+        cta: "Compare Class A systems"
+      }
+    };
+    const badge = $("[data-bl-ref-badge]", blRef);
+    const title = $("[data-bl-ref-title]", blRef);
+    const desc = $("[data-bl-ref-desc]", blRef);
+    const kpiEls = $$("[data-bl-ref-kpis] > div", blRef);
+    const ruleEls = $$("[data-bl-ref-rules] li span", blRef);
+    const scope = $("[data-bl-ref-scope]", blRef);
+    const cta = $("[data-bl-ref-link]", blRef);
+    $$("[data-bl-ref-tab]", blRef).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-bl-ref-tab");
+        const cfg = specs[key];
+        if (!cfg) return;
+        $$("[data-bl-ref-tab]", blRef).forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        if (badge) badge.textContent = cfg.badge;
+        if (title) title.textContent = cfg.title;
+        if (desc) desc.textContent = cfg.desc;
+        if (scope) scope.innerHTML = cfg.scope;
+        if (cta) {
+          cta.href = cfg.href;
+          const lbl = $(".btn-label", cta);
+          if (lbl) lbl.textContent = cfg.cta;
+          else cta.textContent = cfg.cta;
+        }
+        cfg.kpis.forEach(([v, l], idx) => {
+          if (!kpiEls[idx]) return;
+          const st = $("strong", kpiEls[idx]);
+          const sp = $("span", kpiEls[idx]);
+          if (st) st.textContent = v;
+          if (sp) sp.textContent = l;
+        });
+        cfg.rules.forEach((txt, idx) => {
+          if (ruleEls[idx]) ruleEls[idx].textContent = txt;
+        });
+      });
+    });
+  }
+
   startSlider();
 })();
