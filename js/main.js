@@ -223,7 +223,7 @@
     const zoom = e.target.closest("[data-zoom]");
     if (zoom && box) {
       e.preventDefault();
-      const inner = zoom.tagName === "IMG" ? zoom : $("img", zoom) || (zoom.closest(".product-media") && $("img", zoom.closest(".product-media")));
+      const inner = zoom.tagName === "IMG" ? zoom : $("img", zoom) || (zoom.closest(".product-media, .pj-media") && $("img", zoom.closest(".product-media, .pj-media")));
       const src = zoom.getAttribute("data-zoom") || (inner && inner.src) || "";
       if (src) {
         $("img", box).src = src;
@@ -639,15 +639,69 @@
     const type = $('[name="lift_type"]', calc).value;
     const amc = $('[name="amc"]', calc).checked;
     const rates = { passenger: 14500, panoramic: 23000, freight: 19000, escalator: 27500 };
+    const leads = { passenger: "12–16 wks", panoramic: "20–28 wks", freight: "14–20 wks", escalator: "14–18 wks" };
+    const names = { passenger: "PM Gearless", panoramic: "Glass MRL", freight: "Heavy Hydra", escalator: "EN 115-1 Truss" };
     const base = (rates[type] || 14500) * floors;
     const total = Math.round(base * (amc ? 1.12 : 1));
     const out = $("[data-calc-total]", calc);
     const label = $("[data-calc-floors]", calc);
+    const equip = $("[data-calc-equip]", calc);
+    const lead = $("[data-calc-lead]", calc);
+    const care = $("[data-calc-care]", calc);
     if (out) out.textContent = "$" + total.toLocaleString("en-US");
-    if (label) label.textContent = floors;
+    if (label) label.textContent = floors + " stops";
+    if (equip) equip.textContent = names[type] || "PM Gearless";
+    if (lead) lead.textContent = leads[type] || "12–16 wks";
+    if (care) care.textContent = amc ? "5-Yr Assured" : "Standard 1-Yr";
+    $$("[data-calc-pill]", calc).forEach((p) => p.classList.toggle("active", p.getAttribute("data-calc-pill") === type));
   }
   $$("[data-calc] input, [data-calc] select").forEach((el) => el.addEventListener("input", updateCalc));
+  $$("[data-calc-pill]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const calc = btn.closest("[data-calc]");
+      const sel = calc && $('[name="lift_type"]', calc);
+      if (!sel) return;
+      sel.value = btn.getAttribute("data-calc-pill");
+      updateCalc();
+    });
+  });
   updateCalc();
+
+  const pcBilling = $("[data-pc-billing]");
+  if (pcBilling) {
+    $$("[data-pc-bill]", pcBilling).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-pc-bill");
+        $$("[data-pc-bill]", pcBilling).forEach((b) => b.classList.toggle("active", b === btn));
+        $$("[data-price-annual]", pcBilling).forEach((el) => {
+          const val = mode === "multi" ? el.getAttribute("data-price-multi") : el.getAttribute("data-price-annual");
+          if (val) el.textContent = val;
+        });
+        $$("[data-price-note-annual]", pcBilling).forEach((el) => {
+          const note = mode === "multi" ? el.getAttribute("data-price-note-multi") : el.getAttribute("data-price-note-annual");
+          if (note) el.textContent = note;
+        });
+      });
+    });
+  }
+
+  const pcPackages = $("[data-pc-packages]");
+  if (pcPackages) {
+    $$("[data-pc-pkg]", pcPackages).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-pc-pkg");
+        $$("[data-pc-pkg]", pcPackages).forEach((b) => b.classList.toggle("active", b === btn));
+        $$("tbody tr[data-pkg]", pcPackages).forEach((tr) => tr.classList.toggle("is-highlighted", tr.getAttribute("data-pkg") === key));
+      });
+    });
+    $$("tbody tr[data-pkg]", pcPackages).forEach((tr) => {
+      tr.addEventListener("click", () => {
+        const key = tr.getAttribute("data-pkg");
+        $$("[data-pc-pkg]", pcPackages).forEach((b) => b.classList.toggle("active", b.getAttribute("data-pc-pkg") === key));
+        $$("tbody tr[data-pkg]", pcPackages).forEach((row) => row.classList.toggle("is-highlighted", row === tr));
+      });
+    });
+  }
 
   const navPath = location.pathname.split("/").pop() || "index.html";
   $$(".nav-link, .mobile-nav a, .profile-menu a").forEach((a) => {
@@ -1098,7 +1152,7 @@
     });
   }
 
-  $$(".ab-team-media img").forEach((img) => {
+  $$(".ab-team-media img, .pj-test-avatar img").forEach((img) => {
     if (img.complete && img.naturalWidth === 0) img.style.display = "none";
     img.addEventListener("error", () => { img.style.display = "none"; });
   });
@@ -1318,6 +1372,56 @@
           const st = $("strong", mCells[idx]);
           if (sm) sm.textContent = lbl;
           if (st) st.textContent = val;
+        });
+      });
+    });
+  }
+
+  const pjCase = $("[data-pj-case-wrap]");
+  if (pjCase) {
+    const phases = {
+      geometry: {
+        title: "Full-height low-iron glass core.",
+        desc: "Engineered custom steel mullion spider brackets with zero external conduit visibility across a 38-storey open atrium courtyard.",
+        pill: "Phase 01 · Shaft Geometry",
+        bar: "88%",
+        kpis: [["38", "Atrium storeys"], ["±0.8 mm", "Rail tolerance"], ["6 Cars", "Scenic glazing"]]
+      },
+      traction: {
+        title: "4.0 m/s gearless AI dispatch.",
+        desc: "Synchronized six-car permanent-magnet MRL bank installed in two live phased waves without halting adjacent occupied floors.",
+        pill: "Phase 02 · Express Control",
+        bar: "94%",
+        kpis: [["4.0 m/s", "Express speed"], ["16 sec", "Peak wait time"], ["18 mos", "Live delivery"]]
+      },
+      impact: {
+        title: "40% net energy recovered daily.",
+        desc: "Regenerative drives return braking energy into the tower AC grid while reducing HVAC heat loads inside hoistways.",
+        pill: "Phase 03 · Grid Recovery",
+        bar: "98%",
+        kpis: [["-40%", "Energy draw"], ["99.8%", "Measured uptime"], ["42 dB", "Whisper cabin"]]
+      }
+    };
+    const h3 = $("[data-pj-case-title]", pjCase);
+    const desc = $("[data-pj-case-desc]", pjCase);
+    const pill = $("[data-pj-case-pill]", pjCase);
+    const bar = $("[data-pj-case-bar]", pjCase);
+    const kpiEls = $$("[data-pj-case-kpis] > div", pjCase);
+    $$("[data-pj-phase]", pjCase).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cfg = phases[btn.getAttribute("data-pj-phase")];
+        if (!cfg) return;
+        $$("[data-pj-phase]", pjCase).forEach((b) => b.classList.toggle("active", b === btn));
+        if (h3) h3.textContent = cfg.title;
+        if (desc) desc.textContent = cfg.desc;
+        if (pill) pill.textContent = cfg.pill;
+        if (bar) bar.style.width = cfg.bar;
+        cfg.kpis.forEach(([v, l], idx) => {
+          if (!kpiEls[idx]) return;
+          const st = $("strong", kpiEls[idx]);
+          const sp = $("span", kpiEls[idx]);
+          if (st) st.textContent = v;
+          if (sp) sp.textContent = l;
         });
       });
     });
