@@ -1514,5 +1514,643 @@
     });
   }
 
+  const bdLive = $("[data-bd-live]");
+  if (bdLive) {
+    const signals = {
+      vib: {
+        title: "Vibration Spectral FFT",
+        desc: "Tri-axial sheave and motor bearing accelerometers track harmonic peaks continuously.",
+        bars: ["38%", "64%", "92%", "54%", "76%"],
+        kpis: [["3–8 wks", "Advance Warning"], ["0.42 mm/s", "Baseline RMS"], ["±0.08 g", "Alert Threshold"]]
+      },
+      door: {
+        title: "Door Cycle Telemetry",
+        desc: "Optical interlocks measure closing time, re-open triggers and sill drag per trip.",
+        bars: ["74%", "48%", "62%", "88%", "44%"],
+        kpis: [["Every Trip", "Sample Cadence"], ["145 N", "Peak Close Force"], ["+18%", "Roller Drag Limit"]]
+      },
+      therm: {
+        title: "Motor & Drive Thermal",
+        desc: "Winding RTD probes and IGBT heat-sink sensors catch cooling decline under full load.",
+        bars: ["46%", "58%", "70%", "84%", "65%"],
+        kpis: [["±2.0 °C", "Drift Sensitivity"], ["54 °C", "Nominal Stator"], ["78 °C", "Pre-Fault Trigger"]]
+      }
+    };
+    const tEl = $("[data-bd-sig-title]", bdLive);
+    const dEl = $("[data-bd-sig-desc]", bdLive);
+    const bars = $$("[data-bd-wave] > span", bdLive);
+    const kpiCells = $$("[data-bd-sig-kpis] > div", bdLive);
+    $$("[data-bd-sig-btn]", bdLive).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cfg = signals[btn.getAttribute("data-bd-sig-btn")];
+        if (!cfg) return;
+        $$("[data-bd-sig-btn]", bdLive).forEach((b) => b.classList.toggle("is-active", b === btn));
+        if (tEl) tEl.textContent = cfg.title;
+        if (dEl) dEl.textContent = cfg.desc;
+        bars.forEach((bar, i) => {
+          if (cfg.bars[i]) bar.style.height = cfg.bars[i];
+        });
+        cfg.kpis.slice(0, 2).forEach(([v, l], idx) => {
+          if (!kpiCells[idx]) return;
+          const st = $("strong", kpiCells[idx]);
+          const sm = $("small", kpiCells[idx]);
+          if (st) st.textContent = v;
+          if (sm) sm.textContent = l;
+        });
+      });
+    });
+  }
+
+  const bdPipe = $("[data-bd-pipe]");
+  if (bdPipe) {
+    const stages = [
+      {
+        badge: "Stage 01 of 06 · Edge Telemetry",
+        title: "01 · Sense: Tri-axis accelerometer, thermal & door counters",
+        desc: "High-frequency sensors mounted on sheave bearings, controller busbars and landing operators record mechanical and thermal signatures without halting service.",
+        bar: "16.6%",
+        kpis: [["Capture Layer", "Non-invasive DIN-rail & shaft nodes"], ["Sample Resolution", "24-bit @ 1.6 kHz FFT"]]
+      },
+      {
+        badge: "Stage 02 of 06 · Encrypted Uplink",
+        title: "02 · Transmit: TLS gateway packets every five minutes",
+        desc: "Edge gateways compress summary vectors locally and publish encrypted telemetry over dual-SIM LTE or building BMS backhaul with zero tenant network impact.",
+        bar: "33.3%",
+        kpis: [["Transport Security", "TLS 1.3 · Mutual auth"], ["Uplink Interval", "300 s nominal / 5 s fault burst"]]
+      },
+      {
+        badge: "Stage 03 of 06 · Fleet Comparison",
+        title: "03 · Analyse: Baseline comparison & anomaly scoring",
+        desc: "Cloud diagnostic engines compare current-week harmonics against each lift's commissioning signature and peer installations of identical load and travel.",
+        bar: "50%",
+        kpis: [["Analytics Engine", "Spectral drift + door trend score"], ["False Positive Rate", "< 0.4% verified across fleet"]]
+      },
+      {
+        badge: "Stage 04 of 06 · Dispatch Intelligence",
+        title: "04 · Alert: Engineer notification with exact fault context",
+        desc: "When deviation crosses pre-fault bounds, LiftCare Dispatch raises a component-specific ticket identifying the exact car, landing floor and wear mode.",
+        bar: "66.6%",
+        kpis: [["Dispatch Lead Time", "3–8 weeks before failure"], ["Diagnostic Context", "Car ID · Landing · Fault Code"]]
+      },
+      {
+        badge: "Stage 05 of 06 · Field Intervention",
+        title: "05 · Act: Planned visit with stocked replacement hardware",
+        desc: "An assigned route engineer arrives during low-traffic windows carrying the pre-allocated bearing, roller assembly or relay — eliminating diagnostic repeat trips.",
+        bar: "83.3%",
+        kpis: [["First-Time Fix", "92% single-visit resolution"], ["Call-Out Reduction", "-38% unplanned stoppages"]]
+      },
+      {
+        badge: "Stage 06 of 06 · Compliance Closure",
+        title: "06 · Record: Digital certificate & updated baseline curve",
+        desc: "Post-repair vibration and leveling traces verify restored performance automatically, updating the digital logbook for facility audits and code inspectors.",
+        bar: "100%",
+        kpis: [["Audit Trail", "EN 81-20 digital inspection log"], ["Post-Fix Verification", "Live pass/fail re-baseline"]]
+      }
+    ];
+    const badge = $("[data-bd-pipe-badge]", bdPipe);
+    const title = $("[data-bd-pipe-title]", bdPipe);
+    const desc = $("[data-bd-pipe-desc]", bdPipe);
+    const bar = $("[data-bd-pipe-bar]", bdPipe);
+    const kpis = $$("[data-bd-pipe-kpis] > div", bdPipe);
+    $$("[data-bd-step]", bdPipe).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-bd-step"));
+        const cfg = stages[idx];
+        if (!cfg) return;
+        $$("[data-bd-step]", bdPipe).forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        if (badge) badge.textContent = cfg.badge;
+        if (title) title.textContent = cfg.title;
+        if (desc) desc.textContent = cfg.desc;
+        if (bar) bar.style.width = cfg.bar;
+        cfg.kpis.forEach(([l, v], i) => {
+          if (!kpis[i]) return;
+          const sm = $("small", kpis[i]);
+          const st = $("strong", kpis[i]);
+          if (sm) sm.textContent = l;
+          if (st) st.textContent = v;
+        });
+      });
+    });
+  }
+
+  $$("[data-bd-copy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.href).catch(() => {});
+      }
+      toast("Article link copied to your clipboard.", "", "Link copied");
+    });
+  });
+
+  $$(".bl-card").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      const link = $(".bl-read-more", card) || $("a[href]", card);
+      if (link && link.getAttribute("href")) {
+        window.location.href = link.getAttribute("href");
+      }
+    });
+  });
+
+  const bdRoot = $("[data-bd-article-root]");
+  if (bdRoot) {
+    const articles = {
+      "traction-vs-hydraulic": {
+        cat: "Engineering",
+        readTime: "8 minute read",
+        date: "Published April 2026",
+        title: "Traction vs hydraulic systems: choosing the right drive for high-rise projects",
+        heroLead: "A field comparison of ride quality, pit depth, regenerative recovery and lifecycle operating cost across mid- and high-rise commercial towers.",
+        img: "images/elevator-machine-room.jpg",
+        alt: "Gearless permanent-magnet traction drive sheave inside a modern LiftCare machine room",
+        caption: "EN 81-20 · MRL Gearless Telemetry",
+        secHeading: "Matching drive architecture to tower geometry",
+        secLead: "Why gearless permanent-magnet MRL traction outperforms hydraulic pistons above five floors while heavy hydraulic lifts remain unmatched in low-rise freight shafts.",
+        author: {
+          name: "Rajesh Khanna",
+          initials: "RK",
+          avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=180&q=82",
+          role: "Chief Engineering Officer",
+          bioTitle: "Chief Engineering Officer · 18 years field R&D",
+          bio: "Rajesh directs drive systems engineering, shaft optimization studies and multi-car group dispatch architecture for commercial high-rise towers."
+        },
+        p1: "Below five stops with heavy concentrated loads, hydraulic cylinders deliver low equipment capital costs and compact headroom clearances. Beyond that height, oil viscosity shifts, rising shaft heat and one-way power consumption tilt total lifecycle math decisively toward gearless permanent-magnet traction.",
+        p2: "In our comparative field measurements across forty-two commercial towers, modern MRL gearless banks maintained leveling accuracy inside ±2 mm while converting empty-up and heavy-downward travel directly back into building AC feeders.",
+        subHeading: "Three engineering boundaries that decide the drive",
+        subIntro: "Specify drive systems around building height, duty cycles per hour and environmental containment requirements:",
+        signals: [
+          ["01 · Travel height & speed band", "Up to 6.0 m/s", "Hydraulic pistons peak economically under 18 m rise and 1.0 m/s. Permanent-magnet traction scales effortlessly from 1.6 m/s mid-rise shafts to 6.0 m/s express cores."],
+          ["02 · Energy recovery & HVAC load", "-42% Energy Draw", "Regenerative 4-quadrant VVVF drives return braking current cleanly to building distribution boards and emit a fraction of the waste heat generated by hydraulic pump rooms."],
+          ["03 · Environmental & pit risk", "Zero Oil Containment", "Traction hoists eliminate buried hydraulic rams and high-volume biodegradable oil reservoirs, simplifying green-building LEED certification and long-term leak liability."]
+        ],
+        quote: "Choose hydraulic for industrial heavy freight under five stops; choose gearless traction wherever passenger throughput and 25-year energy cost lead the brief.",
+        impactTitle: "Lifecycle economics across 25 years",
+        impactBody: "Although traction equipment carries slightly higher initial engineering scope, lower three-phase demand charges, extended rope-sheave service intervals and regenerative rebates recoup the delta inside four years.",
+        kpis: [["1.6–6.0 m/s", "Rated speed band"], ["-42%", "Net energy draw"], ["Zero Oil", "Sealed hoistway"]],
+        tags: ["Traction MRL", "Hydraulic Drives", "High-Rise", "ISO 25745"],
+        takeaways: [
+          ["01 · Height Threshold", "Traction leads cleanly above 5 landings", "Travel distances past 18 metres demand gearless counterweighted efficiency and fast floor-to-floor flight times."],
+          ["02 · Power Quality", "Regenerative drives reclaim 42% braking load", "Four-quadrant active front-end drives cut peak electrical demand charges across busy morning and lunchtime banks."],
+          ["03 · Shaft Footprint", "Machine-room-less cores release leasable space", "Compact permanent-magnet machines sit directly on guide rails, removing rooftop penthouse structures."],
+          ["04 · Environmental", "Zero hydraulic fluid means zero pit remediation", "Eliminating underground cylinder bores removes soil contamination exposure over multi-decade building ownership."]
+        ]
+      },
+      "en-81-20-safety-code": {
+        cat: "Safety",
+        readTime: "6 minute read",
+        date: "Published March 2026",
+        title: "EN 81-20 safety code: what modernised multi-tenant buildings need to know",
+        heroLead: "Key changes to landing door mechanical strength, pit refuge clearances and unintended car movement protection during staged retrofits.",
+        img: "images/elevator-door.jpg",
+        alt: "Precision stainless landing elevator doors meeting EN 81-20 safety standards",
+        caption: "EN 81-20 & EN 81-50 · Compliance",
+        secHeading: "Bringing legacy cores up to modern safety mandates",
+        secLead: "How European and international lift standards tighten barrier strength, engineer refuge zones and passenger entrapment recovery.",
+        author: {
+          name: "Vikram Mehta",
+          initials: "VM",
+          avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=180&q=82",
+          role: "Lead Safety Compliance Architect",
+          bioTitle: "Lead Safety Compliance Architect · 16 years auditing",
+          bio: "Vikram oversees statutory EN 81-20 / EN 81-50 conformity assessments and phased multi-car core modernisations across corporate campuses."
+        },
+        p1: "Property owners planning lift modernisations often assume reusing existing landing entrances guarantees automatic compliance. Under EN 81-20 and EN 81-50, landing door assemblies, car light curtains and brake monitoring circuits face strictly quantified impact and redundancy rules.",
+        p2: "Treating code updates early during structural survey avoids costly shaft rework mid-programme and secures smoother third-party notified-body sign-off before tenant re-occupation.",
+        subHeading: "Three core mandates under EN 81-20",
+        subIntro: "Every modernisation scope should audit these structural and control safeguards prior to hardware fabrication:",
+        signals: [
+          ["01 · Door barrier & pendulum impact", "5,000 N rigidity", "Landing and car doors must withstand sustained horizontal forces and soft pendulum impact loads without derailment from bottom sill tracks."],
+          ["02 · Unintended car movement (UCM)", "< 1.0 s brake catch", "Dual independent electromagnetic brake calipers and continuous rope/sheave encoder feedback must arrest drift if a car leaves a zone with doors unlocked."],
+          ["03 · Pit & headroom refuge volumes", "0.5 × 0.7 × 1.0 m", "Expanded posture-safe inspection spaces with dual-height emergency stop switches protect technicians working atop or beneath the cabin."]
+        ],
+        quote: "Code compliance is not paperwork at handover — it is measurable structural resilience engineered into every millimetre of shaft hardware.",
+        impactTitle: "Phased compliance without tenant downtime",
+        impactBody: "Sequencing control upgrades car-by-car using prefabricated pre-wired harness looms reduces individual shaft outage to days while delivering full certification across an entire lift bank.",
+        kpis: [["5,000 N", "Apron & panel strength"], ["< 1.0 s", "UCM arrest trigger"], ["100%", "EN 81-20 sign-off"]],
+        tags: ["EN 81-20", "Safety Audit", "Modernisation", "Compliance"],
+        takeaways: [
+          ["01 · Door Strength", "Landing frames require impact-rated retainers", "High-traffic lobby doors should be tested for bottom track retention before reusing legacy architraves."],
+          ["02 · Brake Redundancy", "Self-monitoring dual calipers prevent UCM drift", "Electronic brake lift micro-switches verify both pads engage symmetrically on every landing stop."],
+          ["03 · Optical Curtains", "Full-height 3D infrared grids protect passengers", "154-beam light curtains detect approaching hands and luggage before panels begin closing movement."],
+          ["04 · Laminated Glass", "All scenic cabin glazing must be shatter-safe", "Multi-ply PVB laminated panels prevent dangerous edge shards under extreme thermal or impact events."]
+        ]
+      },
+      "panoramic-glass-shafts": {
+        cat: "Design",
+        readTime: "5 minute read",
+        date: "Published March 2026",
+        title: "Designing panoramic glass shafts for daylight and acoustic comfort",
+        heroLead: "Laminated solar-control glazing, concealed steel spiders and damper isolators keep scenic observation cabins whisper-quiet.",
+        img: "images/elevator-glass-cone.jpg",
+        alt: "Scenic panoramic glass elevator cabin inside an architectural stone atrium",
+        caption: "Atrium Architecture · Laminated Glazing",
+        secHeading: "Transparency without acoustic echo or glare",
+        secLead: "Engineering unobstructed glass elevator wells that isolate wind-rush noise and afternoon solar heat inside signature commercial atriums.",
+        author: {
+          name: "Priya Nair",
+          initials: "PN",
+          avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=180&q=82",
+          role: "Principal Cabin & Atrium Architect",
+          bioTitle: "Principal Cabin & Atrium Architect · 14 years bespoke design",
+          bio: "Priya collaborates with international architecture studios on curved glass scenic lifts, custom bronze reveals and quiet cabin acoustics."
+        },
+        p1: "All-glass scenic lifts anchor architectural atriums, yet poorly isolated glass walls amplify air turbulence, guide-roller chatter and solar greenhouse buildup inside the car. Solving these issues requires structural steel and glazing specialists working side by side from schematic design.",
+        p2: "By tucking counterweights into concealed side pockets and wrapping guide rails in acoustic elastomer pads, LiftCare achieves open-sky sightlines at just 43 dB inside the cabin.",
+        subHeading: "Three craft details behind silent scenic lifts",
+        subIntro: "Visual lightness depends on concealing mechanical hardware cleanly within minimal steel tolerances:",
+        signals: [
+          ["01 · Concealed spider hardware", "17.5 mm Laminated", "Low-iron triple-laminated acoustic glass with flush stainless countersunk fittings removes bulky exterior mullions across multi-storey courts."],
+          ["02 · Aerodynamic car shrouding", "43 dB Cabin Noise", "Contoured bottom apron cowls eliminate Helmholtz whistling above 2.0 m/s inside tall open atrium drafts."],
+          ["03 · Solar-control coatings", "Low-E Tint Film", "Spectrally selective coatings reject infrared afternoon heat in sunlit lobbies without muddying natural marble and daylight tones."]
+        ],
+        quote: "Great panoramic engineering disappears completely — leaving passengers suspended peacefully inside light and architecture.",
+        impactTitle: "Seamless coordination with facade contractors",
+        impactBody: "Delivering BIM-verified spider bracket coordinates early allows atrium structural engineers to align floor edge slab thicknesses perfectly before steel erection begins.",
+        kpis: [["43 dB", "Whisper cabin level"], ["17.5 mm", "SGP safety glass"], ["2.5 m/s", "Smooth scenic travel"]],
+        tags: ["Scenic Glass", "Cabin Design", "Acoustics", "Atrium"],
+        takeaways: [
+          ["01 · Low-Iron Glass", "Eliminates greenish edge tint in stone lobbies", "Ultra-clear laminated panels preserve crisp interior marble and architectural daylight colours."],
+          ["02 · Hidden Weights", "Side-mounted slings keep rear walls unobstructed", "Off-center cantilevers clear a 270-degree atrium vista without visible hoist ropes behind the cabin."],
+          ["03 · Acoustic Pads", "Elastomer rail brackets isolate frame hum", "Precision roller guides decouple cab resonance from surrounding steelwork trusses."],
+          ["04 · Concealed Wiring", "Braided traveling cables match structural paint", "Under-car cable trays keep floor soffits clutter-free when viewed from ground-floor concourses."]
+        ]
+      },
+      "42-point-inspection": {
+        cat: "Maintenance",
+        readTime: "7 minute read",
+        date: "Published February 2026",
+        title: "Inside our 42-point monthly preventative inspection protocol",
+        heroLead: "Why disciplined rotor torque audits, guide shoe alignment and brake air-gap checks extend traction rope life by up to 40%.",
+        img: "images/elevator-maintenance-2.jpg",
+        alt: "LiftCare certified engineer calibrating elevator hoistway hardware",
+        caption: "Preventative Field Audit · 42-Point Protocol",
+        secHeading: "Systematic inspection vs quick grease-and-go visits",
+        secLead: "Inside the calibrated digital checklist every LiftCare route technician follows across machine room, cartop, landing zone and shaft pit.",
+        author: {
+          name: "Suresh Iyer",
+          initials: "SI",
+          avatar: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=180&q=82",
+          role: "Head of Field Maintenance",
+          bioTitle: "Head of Field Maintenance · 20 years field operations",
+          bio: "Suresh oversees field quality assurance, technician training certification and monthly preventative route standards across 4,800 maintained units."
+        },
+        p1: "Too many service contracts reduce preventative maintenance to a quick ride in the cabin and a signature at reception. Without opening landing locks, gauging sheave groove depth and testing safety-gear linkage freedom, early wear goes unnoticed until morning rush failure.",
+        p2: "Our structured 42-point monthly protocol enforces consistent torque, gap and electrical resistance checks logged directly with time-stamped measurements onto each lift's digital passport.",
+        subHeading: "Three zones audited on every scheduled route visit",
+        subIntro: "Consistent mechanical longevity depends on disciplined coverage across four core physical zones:",
+        signals: [
+          ["01 · Traction brake & rope tension", "±5% Equal Tension", "Laser belt-tension gauges verify uniform load distribution across all suspension ropes, preventing premature single-strand sheave grooving."],
+          ["02 · Landing sill & lock contacts", "0.2 mm Gap Check", "Cleaning recessed door tracks, calibrating skate clearances and burnishing interlock silver contacts stops 70% of nuisance stalling errors."],
+          ["03 · Safety gear & pit buffer sweep", "Zero Pit Moisture", "Testing oil buffer fluid height, overspeed governor wheel rotation and pit sump float switches ensures instant emergency readiness."]
+        ],
+        quote: "Preventative maintenance isn't measured by how fast a technician leaves the building — it's measured by how boringly reliable the lifts stay all year.",
+        impactTitle: "Extending component lifespan up to 40%",
+        impactBody: "Balanced rope tensioning and aligned guide shoes cut friction wear dramatically, delaying costly sheave re-machining and traction rope replacement cycles by years.",
+        kpis: [["42 Pts", "Mandatory monthly checks"], ["+40%", "Suspension rope life"], ["99.6%", "Fleet availability"]],
+        tags: ["Maintenance", "Field Audit", "Safety Checks", "Uptime"],
+        takeaways: [
+          ["01 · Rope Balance", "Equalized suspension ropes protect drive sheaves", "Correcting tension imbalances prevents uneven groove wear that ruins expensive traction machines."],
+          ["02 · Sill Hygiene", "De-gritting door tracks avoids stalling errors", "Dust and lobby grit inside bottom tracks triggers excessive torque tripping on landing doors."],
+          ["03 · Brake Calibration", "Verified air-gap ensures quiet cushioned stops", "Calibrated brake plungers remove harsh mechanical thuds while maintaining holding torque margins."],
+          ["04 · Digital Proof", "Geo-tagged checklists give owners full transparency", "Every facility manager receives a timestamped measurement summary right after site sign-off."]
+        ]
+      },
+      "regenerative-vvvf-drives": {
+        cat: "Technology",
+        readTime: "5 minute read",
+        date: "Published February 2026",
+        title: "How regenerative VVVF drives cut tower lift energy draw by 40%",
+        heroLead: "Converting empty-up and loaded-down braking momentum into clean sinusoidal power for adjacent building HVAC and lighting circuits.",
+        img: "images/elevator-controller.jpg",
+        alt: "Microprocessor VVVF regenerative elevator controller cabinet in clean machine room",
+        caption: "ISO 25745 Class A · Active Front-End Drive",
+        secHeading: "Turning counterweight gravity back into building power",
+        secLead: "Replacing heat-wasting braking resistors with four-quadrant active inverters that slash energy bills and machine-room cooling load.",
+        author: {
+          name: "Anand Rao",
+          initials: "AR",
+          avatar: "https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=180&q=82",
+          role: "Power Electronics & Drive Lead",
+          bioTitle: "Power Electronics & Drive Lead · 15 years drive R&D",
+          bio: "Anand architects LiftCare's variable-voltage variable-frequency drives, harmonic mitigation filters and Class A standby power modules."
+        },
+        p1: "An elevator counterweight equals cabin weight plus roughly half its rated load. Whenever a light car ascends or a packed car descends, gravity accelerates the motor — turning the lift into a generator. Traditional controllers dump all that electricity into roof resistor banks as wasted heat.",
+        p2: "Regenerative active front-end VVVF drives invert DC bus surplus synchronously back into the building's 400 V three-phase busbar at under 3% harmonic distortion.",
+        subHeading: "Three electrical advantages inside modern machine rooms",
+        subIntro: "Upgrading legacy SCR or dissipative resistor drives yields immediate facility-wide dividends:",
+        signals: [
+          ["01 · Clean sinusoidal feed-back", "< 3% THD Distortion", "IEEE-519 compliant IGBT active filters return grid-synchronized energy safely without flickering sensitive office IT servers or LEDs."],
+          ["02 · Deep-idle standby sleep", "< 48 W Idle Draw", "After three minutes of zero hall calls, drive capacitors, transformer excitation and car fans step down automatically."],
+          ["03 · Machine-room cooling savings", "-60% Waste Heat", "Eliminating red-hot brake resistors slashes split-AC cooling demand atop elevator shafts in warm summer climates."]
+        ],
+        quote: "Why pay utility companies to generate electricity on braking trips — and pay again to cool the resistor room wasting it?",
+        impactTitle: "Direct pathway to ISO 25745 Class A rating",
+        impactBody: "Retrofitting regenerative drives with LED cabin optics reliably transitions existing Class C towers into certified Class A sustainability performers during LEED audits.",
+        kpis: [["-40%", "Traction power consumption"], ["< 3%", "Total harmonic distortion"], ["Class A", "ISO 25745 rating"]],
+        tags: ["Regenerative Drives", "Green Tech", "VVVF", "Net Zero"],
+        takeaways: [
+          ["01 · Gravity Capture", "Braking trips feed neighbouring floor lighting", "Power returns instantly into local distribution transformers without expensive battery arrays."],
+          ["02 · Clean Sine Wave", "Low-harmonic IGBTs protect building electronics", "Active filtering ensures utility power quality remains cleaner than legacy six-pulse drives."],
+          ["03 · Cooler Shafts", "Resistors removed, machine-room AC runs less", "Facility operators notice immediate ambient temperature drops inside top-floor control rooms."],
+          ["04 · Green Credits", "Verified Class A ratings unlock LEED / IGBC points", "Built-in kWh export meters simplify annual corporate ESG energy reporting."]
+        ]
+      },
+      "quiet-luxury-cabins": {
+        cat: "Design",
+        readTime: "4 minute read",
+        date: "Published January 2026",
+        title: "Quiet luxury in high-density towers: bronze, fluted glass and soft jerk control",
+        heroLead: "Matching cabin interior material palettes to S-curve acceleration profiles for boutique hotels and signature workplaces.",
+        img: "images/elevator-lobby-bell-works.jpg",
+        alt: "Minimalist commercial elevator hall finished in warm architectural lighting and glass",
+        caption: "Hospitality Interiors · Acoustic & Ride Craft",
+        secHeading: "Where bespoke interior finishes meet S-curve motion",
+        secLead: "Coordinating brushed bronze, fluted acoustic glazing and 2700K indirect lighting with precision motion profiling for unforgettable first impressions.",
+        author: {
+          name: "Ananya Roy",
+          initials: "AR",
+          avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=180&q=82",
+          role: "Senior Cabin Materiality Designer",
+          bioTitle: "Senior Cabin Materiality Designer · 12 years luxury hospitality",
+          bio: "Ananya shapes bespoke cabin material libraries, concealed luminaire integration and tactile hall-lantern hardware across flagship hotels."
+        },
+        p1: "Guests experience a hotel lobby for thirty seconds, yet ride its elevators dozens of times during a stay. True hospitality luxury treats cabin motion smoothness and interior materiality as one uninterrupted sensory composition.",
+        p2: "Before selecting stone veneers or fluted glass, we pair interior weight budgets accurately with S-curve jerk profiling so start and deceleration feel weightless.",
+        subHeading: "Three details separating quiet luxury from standard cabs",
+        subIntro: "Every surface texture and motion curve is calibrated for durability and calm acoustics:",
+        signals: [
+          ["01 · PVD brushed bronze & wood", "Fingerprint-Safe Coat", "Micro-etched satin PVD metals resist luggage scuffs and skin oils in busy resort corridors far better than lacquer brass."],
+          ["02 · Recessed linear cove optics", "2700K Warm CRI 95+", "Glare-free indirect ceiling grazing highlights natural fluted timber and marble grain while concealing emergency luminaire modules."],
+          ["03 · Ultra-low S-curve jerk", "< 0.6 m/s³ Jerk", "Closed-loop encoder drive tuning eliminates abrupt torque snap at takeoff and floor leveling."]
+        ],
+        quote: "Passengers remember how calm a cabin felt — long before they notice the brushed bronze reveal or travertine floor.",
+        impactTitle: "Modular wall cassettes simplify future refreshes",
+        impactBody: "Clipping stone-backed honeycomb panels onto concealed aluminium extrusions keeps total car weight light while allowing fast single-panel swaps years later.",
+        kpis: [["< 0.6", "m/s³ soft jerk curve"], ["CRI 95+", "True material lighting"], ["Modular", "Clips-free wall panels"]],
+        tags: ["Luxury Cabins", "Hospitality", "Architecture", "Lighting"],
+        takeaways: [
+          ["01 · Lightweight Stone", "Honeycomb-backed marble keeps sling mass balanced", "10 mm stone laminates deliver genuine texture at a third of solid slab weight."],
+          ["02 · Scuff Defense", "PVD metallic skins hold satin sheen under heavy carts", "Titanium-nitride vapour deposition outlasts coated bronze under daily luggage abrasion."],
+          ["03 · Acoustic Baffles", "Micro-perforated ceilings absorb lobby chatter", "Back-felted ceiling plenums lower cabin echo by 4–6 dB without visible grills."],
+          ["04 · Tuned Motion", "Interior aesthetics depend on silent closed-loop drives", "Gentle takeoff and magnetic leveling preserve champagne-glass stillness in express shafts."]
+        ]
+      },
+      "heritage-lift-modernisation": {
+        cat: "Safety",
+        readTime: "6 minute read",
+        date: "Published January 2026",
+        title: "Modernising a 1998 heritage lift core without disrupting hotel operations",
+        heroLead: "Sequenced multiplex shaft turnarounds that cut single-car downtime in half while upgrading dispatch and emergency lowering.",
+        img: "images/elevator-modernization.jpg",
+        alt: "Modernized high-speed commercial lift bank inside a multi-storey glass lobby",
+        caption: "Live Phased Retrofit · Zero Guest Shutdown",
+        secHeading: "Surgical multiplex modernisation inside occupied buildings",
+        secLead: "Replacing relay controllers, DC Ward-Leonard generators and worn door operators one shaft at a time without halting live hotel guest banks.",
+        author: {
+          name: "Karan Kapoor",
+          initials: "KK",
+          avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=180&q=82",
+          role: "Head of Phased Modernisation",
+          bioTitle: "Head of Phased Modernisation · 17 years live retrofits",
+          bio: "Karan engineers zero-disruption live upgrade schedules for operating hospitals, landmark heritage hotels and 24-hour trading towers."
+        },
+        p1: "Full core shutdowns are impossible for occupied five-star hotels or active hospital wings. Yet aging late-1990s relay racks suffer obsolete PCB availability, jerky leveling and sluggish destination allocation that frustrate guests every morning.",
+        p2: "Using a temporary overlay bridge controller during phased swaps, LiftCare links newly modernised cars dynamically back into the existing duplex or triplex group hall call network.",
+        subHeading: "Three strategies keeping tenants moving during retrofits",
+        subIntro: "Pre-fabrication outside the hoistway compresses noiseless overnight changeover windows:",
+        signals: [
+          ["01 · Protocol bridge dispatch", "Zero Split Hall Calls", "Custom gateway bridges keep legacy and newly upgraded microprocessor cars answering unified landing buttons simultaneously."],
+          ["02 · Pre-wired controller skids", "-50% Shaft Downtime", "Machined motor adapters and factory-tested control cabinets drop cleanly onto existing bedplates in days rather than weeks."],
+          ["03 · Heritage entrance preservation", "Flush Bronze Match", "Retrofitting concealed slimline operators behind ornate brass landing arches satisfies heritage conservation boards effortlessly."]
+        ],
+        quote: "Good phased modernisation means guests only notice that the wait got shorter — never the complex surgery happening one shaft over.",
+        impactTitle: "Average wait time dropped 34% post-completion",
+        impactBody: "Retaining sound structural rails and balanced counterweights while upgrading controls, doors and traction machines preserves heritage charm at modern performance standards.",
+        kpis: [["-50%", "Car downtime per shaft"], ["-34%", "Peak lobby wait time"], ["100%", "Live building access"]],
+        tags: ["Modernisation", "Heritage Hotels", "Controls", "Overlay Dispatch"],
+        takeaways: [
+          ["01 · Bridge Dispatch", "Mixed old-and-new banks answer calls seamlessly", "Overlay bridges prevent confused guests pressing duplicate landing hall fixtures."],
+          ["02 · Off-Site Testing", "Burn-in testing happens at LiftCare workshops first", "Controllers arrive pre-commissioned with simulated shaft encoders to eliminate on-site bugs."],
+          ["03 · Quiet Windows", "Core rigging scheduled cleanly inside midday slots", "Acoustic temporary barricades shield guest lobbies from machine-room extraction work."],
+          ["04 · Retain Steel", "Sound rails and bronze portals save embodied carbon", "Upgrading mechanical heart Systems without tearing out structural shaftwork cuts cost and waste."]
+        ]
+      },
+      "annual-inspection-protocol": {
+        cat: "Maintenance",
+        readTime: "7 minute read",
+        date: "Published February 2026",
+        title: "What a proper annual inspection should actually include",
+        heroLead: "Critical brake air-gap tolerances, rope equalization metrics and load-cell checks that separate compliance from guesswork.",
+        img: "images/elevator-maintenance-1.jpg",
+        alt: "Elevator engineer inspecting mechanical sheave and drive assembly",
+        caption: "Statutory Annual Certification · EN 81-20",
+        secHeading: "Beyond passing paper stickers: deep mechanical verification",
+        secLead: "What building managers and facility owners should witness during statutory full-load safety gear, overspeed governor and buffer tests.",
+        author: {
+          name: "Suresh Iyer",
+          initials: "SI",
+          avatar: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=180&q=82",
+          role: "Head of Field Maintenance",
+          bioTitle: "Head of Field Maintenance · 20 years field operations",
+          bio: "Suresh oversees field quality assurance, technician training certification and statutory annual witness inspections across global regions."
+        },
+        p1: "Monthly preventative visits maintain daily smoothness, whereas the statutory annual witness inspection verifies extreme-case safety backups that rarely activate during normal service. Overspeed governors, progressive safety wedges and emergency rescue batteries must perform without hesitation at 125% load.",
+        p2: "Cutting corners with unweighted empty-car drop simulations hides slipped wedge settings until an actual crisis.",
+        subHeading: "Three non-negotiable tests inside annual sign-off",
+        subIntro: "Verify these instrumented procedures are executed and documented on your annual audit report:",
+        signals: [
+          ["01 · Overspeed governor tripping", "±5% Speed Cal", "Calibrated handheld tachometers confirm electrical contact cutoff followed by mechanical rope jaw lockup at exact rated overspeed percentage."],
+          ["02 · Dual brake torque & UPS rescue", "Full Load Arrest", "Simulated mains blackout verifies automatic battery rescue smoothly crawls the loaded cabin to nearest exit zone and unlocks doors safely."],
+          ["03 · Hoistway insulation & earth fault", "> 100 MΩ Mega-Test", "Thermal imaging alongside high-voltage insulation tests reveal moisture creeping into travelling cables before earth faults lock controllers."]
+        ],
+        quote: "Emergency backups only get one chance to work smoothly — annual testing is where we prove they are ready.",
+        impactTitle: "Audit-ready certificates for insurance & compliance",
+        impactBody: "Signed multi-point calibration tables protect building owners during statutory fire-department inspections and lower commercial property liability risk.",
+        kpis: [["125%", "Rated overload check"], ["±5%", "Governor trip tolerance"], ["Zero", "Guesswork compliance"]],
+        tags: ["Annual Inspection", "Statutory Audit", "Safety Gear", "Insurance"],
+        takeaways: [
+          ["01 · Witness Load", "Calibration weights prove holding brake capacity", "True mechanical stopping torque can only be verified under calibrated floor load plates."],
+          ["02 · ARD Rescue Test", "Backup battery health tested under real blackout load", "Degraded UPS cells often appear healthy unloaded yet sag instantly during rescue motor crank."],
+          ["03 · Thermal Scan", "Infrared busbar images reveal loose mains lugs", "High-resistance terminations heat up invisibly behind contactor covers before arcing occurs."],
+          ["04 · Governor Seals", "Tamper-evident seals lock overspeed settings", "Documented annual seal IDs confirm factory speed calibration stays untouched all year."]
+        ]
+      },
+      "five-safety-systems": {
+        cat: "Safety",
+        readTime: "6 minute read",
+        date: "Published January 2026",
+        title: "The five safety systems every passenger should know",
+        heroLead: "Overspeed governors, progressive safety gears, door interlocks and UPS emergency rescue systems explained in plain terms.",
+        img: "images/elevator-machine-room-alt.jpg",
+        alt: "Safety-certified elevator traction gearroom instrumentation",
+        caption: "Passenger Assurance · Layered Protection",
+        secHeading: "Why modern traction elevators are among the safest transit machines",
+        secLead: "A transparent guide to the independent mechanical and electrical layers protecting every cabin trip from top landing to shaft pit.",
+        author: {
+          name: "Vikram Mehta",
+          initials: "VM",
+          avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=180&q=82",
+          role: "Lead Safety Compliance Architect",
+          bioTitle: "Lead Safety Compliance Architect · 16 years auditing",
+          bio: "Vikram oversees statutory safety compliance and public elevator safety education across commercial and healthcare portfolios."
+        },
+        p1: "Hollywood dramatises cable-snap tropes, yet modern passenger traction elevators rely on four to eight independent steel ropes — any single rope alone capable of holding the full cabin load, reinforced by purely mechanical braking backups that work even with zero electrical power.",
+        p2: "Understanding these overlapping protective rings helps building facility managers communicate confidently with anxious tenants after power blips.",
+        subHeading: "Layered safeguards operating behind every ride",
+        subIntro: "Protection never rests on a single computer chip; purely physical backups stand watch continuously:",
+        signals: [
+          ["01 · Redundant steel hoist ropes", "12× Safety Factor", "Multiple independent suspension ropes operate in parallel under continuous slack and tension switch supervision."],
+          ["02 · Centrifugal overspeed governor", "Purely Mechanical", "If downward cabin velocity exceeds 115% of rated speed, centrifugal flyweights lock the governor rope and clamp car safety wedges onto steel guide rails."],
+          ["03 · Door interlocks & pit buffers", "Fail-Safe Hardware", "Cars cannot draw power unless every landing door beak lock closes physically; spring/hydraulic pit buffers absorb residual travel gently."]
+        ],
+        quote: "Modern vertical mobility works on independent mechanical layers: electricity moves the cabin, while gravity and spring forces fail safe into rest.",
+        impactTitle: "Instant peace of mind during mains power cuts",
+        impactBody: "Paired with automatic rescue devices (ARD) and two-way EN 81-28 GSM intercoms reaching LiftCare 24/7 operators within 12 seconds, passengers stay safe and connected continuously.",
+        kpis: [["12×", "Rope safety margin"], ["< 12 s", "24/7 intercom answer"], ["5 Layers", "Fail-safe backups"]],
+        tags: ["Passenger Safety", "Overspeed", "ARD Rescue", "EN 81-28"],
+        takeaways: [
+          ["01 · Redundant Ropes", "Multiple parallel steel cables carry wide margins", "A single wire rope can bear multi-fold static cabin weight on its own."],
+          ["02 · Fail-Safe Brakes", "Springs clamp drive drums instantly on power loss", "Electricity lifts brake pads open; zero voltage drops brakes tight within milliseconds."],
+          ["03 · Door Interlocks", "Power circuit cuts cleanly if any door unlatches", "Electromechanical locks keep landing gates physically shut whenever the cab is away."],
+          ["04 · Auto Rescue", "ARD banks level passengers safely during blackouts", "Integrated batteries glide cars to the next floor and gently open doors automatically."]
+        ]
+      }
+    };
+
+    const slug = new URLSearchParams(window.location.search).get("article");
+    const data = slug && articles[slug];
+    if (data) {
+      document.title = data.title + " | LiftCare Elevator Engineering";
+      const heroImg = $(".hero-page-bg");
+      const heroEyebrow = $(".hero-page .eyebrow");
+      const heroH1 = $(".hero-page h1");
+      const heroLead = $(".hero-page p");
+      if (heroImg) heroImg.setAttribute("src", data.img);
+      if (heroEyebrow) heroEyebrow.textContent = `${data.cat} · ${data.readTime}`;
+      if (heroH1) heroH1.textContent = data.title;
+      if (heroLead) heroLead.textContent = data.heroLead;
+
+      const secTitle = $("#bd-main-title", bdRoot);
+      const secLead = $(".section-head p", bdRoot);
+      if (secTitle) secTitle.textContent = data.secHeading;
+      if (secLead) secLead.textContent = data.secLead;
+
+      const topAuthorImg = $("[data-bd-author-img]");
+      const bioAuthorImg = $("[data-bd-bio-img]");
+      [topAuthorImg, bioAuthorImg].forEach((img) => {
+        if (!img) return;
+        img.setAttribute("src", data.author.avatar);
+        img.setAttribute("alt", data.author.name);
+      });
+      $$("[data-bd-author-mono]").forEach((m) => { m.textContent = data.author.initials; });
+      $$("[data-bd-author-name]").forEach((n) => { n.textContent = data.author.name; });
+      const roleEl = $("[data-bd-author-role]");
+      if (roleEl) roleEl.textContent = `${data.author.role} · ${data.date}`;
+      const badgeEl = $("[data-bd-read-badge]");
+      if (badgeEl) badgeEl.textContent = `Peer-Reviewed · ${data.readTime}`;
+      const bioRoleEl = $("[data-bd-bio-role]");
+      if (bioRoleEl) bioRoleEl.textContent = data.author.bioTitle;
+      const bioTextEl = $("[data-bd-bio-text]");
+      if (bioTextEl) bioTextEl.textContent = data.author.bio;
+
+      const leadImg = $("[data-bd-lead-img]");
+      const leadCat = $("[data-bd-lead-cat]");
+      const leadCap = $("[data-bd-lead-cap]");
+      if (leadImg) {
+        leadImg.setAttribute("src", data.img);
+        leadImg.setAttribute("alt", data.alt);
+      }
+      if (leadCat) leadCat.textContent = data.cat;
+      if (leadCap) leadCap.textContent = data.caption;
+
+      const p1 = $("[data-bd-p1]");
+      const p2 = $("[data-bd-p2]");
+      if (p1) p1.textContent = data.p1;
+      if (p2) p2.textContent = data.p2;
+
+      const subH = $("#sec-signals");
+      const subI = $("[data-bd-sub-intro]");
+      if (subH) subH.textContent = data.subHeading;
+      if (subI) subI.textContent = data.subIntro;
+
+      const sigCards = $$(".bd-signal-item", bdRoot);
+      data.signals.forEach(([sTitle, sChip, sBody], i) => {
+        if (!sigCards[i]) return;
+        const h3 = $("h3", sigCards[i]);
+        const chip = $(".bd-signal-chip", sigCards[i]);
+        const body = $("p", sigCards[i]);
+        if (h3) h3.textContent = sTitle;
+        if (chip) chip.textContent = sChip;
+        if (body) body.textContent = sBody;
+      });
+
+      const quoteEl = $("[data-bd-quote]");
+      if (quoteEl) quoteEl.textContent = `“${data.quote}”`;
+
+      const impH = $("#sec-impact");
+      const impP = $("[data-bd-impact-body]");
+      if (impH) impH.textContent = data.impactTitle;
+      if (impP) impP.textContent = data.impactBody;
+
+      const impKpis = $$(".bd-impact-kpis > div", bdRoot);
+      data.kpis.forEach(([v, l], i) => {
+        if (!impKpis[i]) return;
+        const st = $("strong", impKpis[i]);
+        const sp = $("span", impKpis[i]);
+        if (st) st.textContent = v;
+        if (sp) sp.textContent = l;
+      });
+
+      const tagSpans = $$(".bd-tags span", bdRoot);
+      data.tags.forEach((t, i) => { if (tagSpans[i]) tagSpans[i].textContent = t; });
+
+      const emailShare = $("[data-bd-email-share]");
+      if (emailShare) emailShare.setAttribute("href", `mailto:?subject=${encodeURIComponent(data.title)}`);
+
+      const takeCards = $$(".bd-take-card");
+      data.takeaways.forEach(([tNum, tTitle, tBody], i) => {
+        if (!takeCards[i]) return;
+        const num = $(".bd-take-num", takeCards[i]);
+        const h3 = $("h3", takeCards[i]);
+        const p = $("p", takeCards[i]);
+        if (num) num.textContent = tNum;
+        if (h3) h3.textContent = tTitle;
+        if (p) p.textContent = tBody;
+      });
+
+      // Keep Related Engineering Briefs relevant & non-duplicate
+      const relPool = ["annual-inspection-protocol", "regenerative-vvvf-drives", "five-safety-systems", "traction-vs-hydraulic", "en-81-20-safety-code"];
+      const picks = relPool.filter((k) => k !== slug).slice(0, 3);
+      const relCards = $$(".bd-rel-grid .bl-card");
+      picks.forEach((k, idx) => {
+        const card = relCards[idx];
+        const r = articles[k];
+        if (!card || !r) return;
+        const img = $(".bl-media img", card);
+        const pill = $(".pdp-top-pill", card);
+        const time = $(".bl-time-pill", card);
+        const cat = $(".bl-cat", card);
+        const dateEl = $(".bl-meta span:last-child", card);
+        const h3 = $("h3", card);
+        const ex = $(".bl-body p", card);
+        const auth = $(".bl-foot-author", card);
+        const lnk = $(".bl-read-more", card);
+        if (img) { img.setAttribute("src", r.img); img.setAttribute("alt", r.alt); }
+        if (pill) pill.textContent = r.cat;
+        if (time) time.textContent = r.readTime.replace(" minute", " min");
+        if (cat) cat.textContent = r.cat;
+        if (dateEl) dateEl.textContent = r.date.replace("Published ", "");
+        if (h3) h3.textContent = r.title;
+        if (ex) ex.textContent = r.heroLead;
+        if (auth) auth.textContent = r.author.name;
+        if (lnk) lnk.setAttribute("href", `blog-details.html?article=${k}`);
+      });
+    }
+  }
+
   startSlider();
 })();
