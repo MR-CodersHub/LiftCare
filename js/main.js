@@ -258,7 +258,10 @@
         }
       });
       const countEl = $("[data-filter-count]", group);
-      if (countEl) countEl.textContent = `Showing ${shown} system${shown === 1 ? "" : "s"}`;
+      if (countEl) {
+        const noun = countEl.getAttribute("data-filter-noun") || "system";
+        countEl.textContent = `Showing ${shown} ${noun}${shown === 1 ? "" : "s"}`;
+      }
       return;
     }
     const acc = e.target.closest(".acc-head");
@@ -877,6 +880,143 @@
     }
   }
 
+  const srvKey = new URLSearchParams(location.search).get("service");
+  if (srvKey && navPath === "service-details.html") {
+    const servicesMap = {
+      installation: {
+        eyebrow: "Service detail · Turnkey Installation",
+        h1: "Precision turnkey<br><span class=\"gold\">commissioning.</span>",
+        desc: "End-to-end delivery from laser shaft survey and structural rigging through EN 81-20 load verification and signed statutory handover.",
+        tagSmall: "Service 01",
+        tagTitle: "Turnkey Installation & Sign-Off",
+        splitEyebrow: "Engineered delivery",
+        splitH2: "Laser aligned.<br><span class=\"gold\">Zero-snag handover.</span>",
+        splitDesc: "Our dedicated construction engineers manage hoisting, rail plumbing, drive calibration and compliance witness testing.",
+        hudKicker: "Turnkey Commissioning",
+        hudPill: "EN 81-20",
+        bar: "96%",
+        metrics: [["±0.8 mm", "Rail plumb"], ["12 wks", "Phased install"], ["100%", "Signed tests"]],
+        img: "images/elevator-installation.jpg",
+        alt: "Technician performing elevator shaft installation"
+      },
+      maintenance: {
+        eyebrow: "Service detail · Preventive AMC",
+        h1: "Preventive maintenance<br>that <span class=\"gold\">actually prevents.</span>",
+        desc: "A structured inspection programme supported by remote diagnostics, documented in a digital report you can actually use.",
+        tagSmall: "Service 02",
+        tagTitle: "Preventive Maintenance & AMC",
+        splitEyebrow: "Lifecycle assurance",
+        splitH2: "Scheduled visits.<br><span class=\"gold\">Full compliance logs.</span>",
+        splitDesc: "Planned mechanical calibration, telemetry trend review and certified safety inspections designed to keep every shaft online.",
+        hudKicker: "Lifecycle Coverage",
+        hudPill: "Certified",
+        bar: "94%",
+        metrics: [["99.7%", "Fleet uptime"], ["4x", "Annual visits"], ["Same-day", "Digital audit"]],
+        img: "images/elevator-maintenance-1.jpg",
+        alt: "Precision elevator car-top inspection and suspension ropes"
+      },
+      repair: {
+        eyebrow: "Service detail · Repair & Diagnostics",
+        h1: "Rapid diagnosis.<br><span class=\"gold\">Fixed the first time.</span>",
+        desc: "Oscilloscope fault isolation and swift replacement by senior field engineers carrying calibrated OEM drive and door assemblies.",
+        tagSmall: "Service 03",
+        tagTitle: "Repair & Troubleshooting",
+        splitEyebrow: "98.4% first-visit resolution",
+        splitH2: "Targeted fault trace.<br><span class=\"gold\">Stocked dispatch vans.</span>",
+        splitDesc: "Before arriving on site, engineers pull drive fault memory and telemetry logs so worn boards, relays or encoders are replaced promptly.",
+        hudKicker: "Rapid Recovery",
+        hudPill: "2 hr Dispatch",
+        bar: "98%",
+        metrics: [["98.4%", "First-visit fix"], ["2 hrs", "Metro arrival"], ["OEM", "Stocked vans"]],
+        img: "images/elevator-controller.jpg",
+        alt: "Elevator microprocessor controller cabinet and drive relays"
+      },
+      modernization: {
+        eyebrow: "Service detail · Shaft Modernization",
+        h1: "Modern drives inside<br><span class=\"gold\">existing shafts.</span>",
+        desc: "Upgrade aging relays to regenerative PM drives, destination controls and bespoke finishes with minimal disruption to tenants.",
+        tagSmall: "Service 04",
+        tagTitle: "Drive & Cabin Modernization",
+        splitEyebrow: "Up to 40% lower energy",
+        splitH2: "Phased bank refits.<br><span class=\"gold\">Zero structural cut.</span>",
+        splitDesc: "Re-use sound structural guides and counterweights while installing modern safety gear, optical curtains and whisper traction cores.",
+        hudKicker: "Modernization Retrofit",
+        hudPill: "-40% Draw",
+        bar: "92%",
+        metrics: [["-40%", "Grid draw"], ["+70%", "Reliability"], ["0", "Shaft demolition"]],
+        img: "images/elevator-modernization.jpg",
+        alt: "Modernized glass elevator hoistway and control drive"
+      },
+      consultancy: {
+        eyebrow: "Service detail · Vertical Consultancy",
+        h1: "Traffic studies &amp;<br><span class=\"gold\">safety audits.</span>",
+        desc: "Independent peak-hour people-flow modeling, tender specification writing and impartial statutory condition assessments.",
+        tagSmall: "Service 05",
+        tagTitle: "Consultancy & Fleet Audits",
+        splitEyebrow: "ISO 9001 engineering",
+        splitH2: "Data-led planning.<br><span class=\"gold\">Unbiased verification.</span>",
+        splitDesc: "Validate architect core layouts, forecast handling capacity and establish capital replacement roadmaps backed by field measurements.",
+        hudKicker: "Advisory Studio",
+        hudPill: "ISO 9001",
+        bar: "95%",
+        metrics: [["16 sec", "Wait target"], ["30-yr", "Capex horizon"], ["100%", "Vendor neutral"]],
+        img: "images/elevator-destination-control.jpg",
+        alt: "Destination control elevator lobby interface"
+      },
+      emergency: {
+        eyebrow: "Service detail · 24/7 Emergency Support",
+        h1: "Human response in<br><span class=\"gold\">under 20 seconds.</span>",
+        desc: "Continuous response centres staffed by trained coordinators linking directly to cabin intercoms while routing the nearest unit.",
+        tagSmall: "Service 06",
+        tagTitle: "24/7 Entrapment & Emergency Desk",
+        splitEyebrow: "Round-the-clock SLA",
+        splitH2: "Immediate dispatch.<br><span class=\"gold\">Live intercom link.</span>",
+        splitDesc: "Priority GPS routing reaches metropolitan sites rapidly while updating building security and trapped passengers throughout release.",
+        hudKicker: "Emergency Command",
+        hudPill: "24/7 Live",
+        bar: "99%",
+        metrics: [["<= 20s", "Line answer"], ["45 min", "Metro arrival"], ["365", "Days active"]],
+        img: "images/escalator-shinjuku.jpg",
+        alt: "Night operation transit escalator illuminated station"
+      }
+    };
+    const srv = servicesMap[srvKey];
+    if (srv) {
+      const heroEyebrow = $(".hero-page .eyebrow");
+      const heroTitle = $(".hero-page h1");
+      const heroDesc = $(".hero-page p");
+      const tagSmall = $("[data-sd-tag-small]") || $(".hero-split .corner-tag small");
+      const tagTitle = $("[data-sd-tag-title]") || $(".hero-split .corner-tag strong");
+      const splitEyebrow = $("[data-sd-eyebrow]") || $(".hero-split .split-copy .eyebrow");
+      const splitH2 = $("[data-sd-h2]") || $(".hero-split .split-copy h2");
+      const splitDesc = $("[data-sd-desc]") || $(".hero-split .split-copy .lead");
+      const splitImg = $("[data-sd-img]") || $(".hero-split .split-media > img");
+      const hudKicker = $("[data-sd-hud-kicker]");
+      const hudPill = $("[data-sd-hud-pill]");
+      const barEl = $("[data-sd-bar]");
+      const kpiItems = $$("[data-sd-metrics] > div");
+      if (heroEyebrow) heroEyebrow.textContent = srv.eyebrow;
+      if (heroTitle) heroTitle.innerHTML = srv.h1;
+      if (heroDesc) heroDesc.textContent = srv.desc;
+      if (tagSmall) tagSmall.textContent = srv.tagSmall;
+      if (tagTitle) tagTitle.textContent = srv.tagTitle;
+      if (splitEyebrow) splitEyebrow.textContent = srv.splitEyebrow;
+      if (splitH2) splitH2.innerHTML = srv.splitH2;
+      if (splitDesc) splitDesc.textContent = srv.splitDesc;
+      if (hudKicker) hudKicker.textContent = srv.hudKicker;
+      if (hudPill) hudPill.textContent = srv.hudPill;
+      if (barEl) barEl.style.width = srv.bar;
+      if (splitImg) { splitImg.setAttribute("src", srv.img); splitImg.setAttribute("alt", srv.alt); }
+      kpiItems.forEach((box, idx) => {
+        if (!srv.metrics[idx]) return;
+        const st = $("strong", box);
+        const sp = $("span", box);
+        if (st) st.textContent = srv.metrics[idx][0];
+        if (sp) sp.textContent = srv.metrics[idx][1];
+      });
+    }
+  }
+
   $$(".acc-item.open > .acc-body").forEach((b) => {
     b.style.maxHeight = b.scrollHeight + "px";
   });
@@ -1018,6 +1158,167 @@
         app = b.getAttribute("data-cfg-app");
         $$("[data-cfg-app]", prCfg).forEach((x) => x.classList.toggle("active", x === b));
         renderCfg();
+      });
+    });
+  }
+
+  const srvTelemetry = $("[data-srv-telemetry]");
+  if (srvTelemetry) {
+    const subMap = {
+      doors: {
+        badge: "Live · Door Operator Loop",
+        status: "0.34 A Torque · Smooth",
+        mtbf: "142,810",
+        mtbfLbl: "Cycles Since Service",
+        fix: "99.4%",
+        fixLbl: "Curtain Optics Health",
+        lat: "18 ms",
+        latLbl: "Landing Re-Open Speed"
+      },
+      traction: {
+        badge: "Live · Hoist Sheave Sensors",
+        status: "±1.2% Rope Balance",
+        mtbf: "0.02 mm/s",
+        mtbfLbl: "Bearing Vibration RMS",
+        fix: "99.8%",
+        fixLbl: "Belted Strand Integrity",
+        lat: "42 °C",
+        latLbl: "PM Stator Thermal Headroom"
+      },
+      brake: {
+        badge: "Live · Dual Safety Brake",
+        status: "Armed · 12 ms Release",
+        mtbf: "0.42 mm",
+        mtbfLbl: "Dual Air-Gap Clearance",
+        fix: "99.9%",
+        fixLbl: "Coil Redundancy Score",
+        lat: "94%",
+        latLbl: "Regen Bus Recovery"
+      }
+    };
+    const stage = $(".srv-iot-stage", srvTelemetry);
+    const bdgEl = $("[data-srv-badge]", srvTelemetry);
+    const stsEl = $("[data-srv-status]", srvTelemetry);
+    const mEl   = $("[data-srv-mtbf]", srvTelemetry);
+    const mlEl  = $("[data-srv-mtbf-lbl]", srvTelemetry);
+    const fEl   = $("[data-srv-fix]", srvTelemetry);
+    const flEl  = $("[data-srv-fix-lbl]", srvTelemetry);
+    const lEl   = $("[data-srv-lat]", srvTelemetry);
+    const llEl  = $("[data-srv-lat-lbl]", srvTelemetry);
+    $$("[data-srv-sub]", srvTelemetry).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-srv-sub");
+        const cfg = subMap[key];
+        if (!cfg) return;
+        $$("[data-srv-sub]", srvTelemetry).forEach((b) => b.classList.toggle("active", b === btn));
+        if (stage) stage.setAttribute("data-srv-focus", key);
+        if (bdgEl) bdgEl.textContent = cfg.badge;
+        if (stsEl) stsEl.textContent = cfg.status;
+        if (mEl)   mEl.textContent   = cfg.mtbf;
+        if (mlEl)  mlEl.textContent  = cfg.mtbfLbl;
+        if (fEl)   fEl.textContent   = cfg.fix;
+        if (flEl)  flEl.textContent  = cfg.fixLbl;
+        if (lEl)   lEl.textContent   = cfg.lat;
+        if (llEl)  llEl.textContent  = cfg.latLbl;
+      });
+    });
+  }
+
+  const srvSteps = $$("[data-srv-step]");
+  if (srvSteps.length) {
+    srvSteps.forEach((card) => {
+      card.addEventListener("click", () => {
+        const wasActive = card.classList.contains("is-active");
+        srvSteps.forEach((c) => c.classList.remove("is-active"));
+        if (!wasActive) card.classList.add("is-active");
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          card.click();
+        }
+      });
+    });
+  }
+
+  const sdStages = $$("[data-sd-stage]");
+  if (sdStages.length) {
+    sdStages.forEach((card) => {
+      card.addEventListener("click", () => {
+        const wasActive = card.classList.contains("is-active");
+        sdStages.forEach((c) => c.classList.remove("is-active"));
+        if (!wasActive) card.classList.add("is-active");
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          card.click();
+        }
+      });
+    });
+  }
+
+  const sdCare = $("[data-sd-care]");
+  if (sdCare) {
+    const careViews = {
+      telemetry: {
+        badge: "Live · Fleet Telemetry View",
+        pill: "248 Shafts Synced",
+        ring: "99.7%",
+        arc: "5",
+        kicker: "Portfolio Availability",
+        title: "Nominal Real-Time Operation",
+        sub: "Continuous 50 Hz drive & door optics polling",
+        m: [["Systems monitored", "248"], ["Open advisories", "12"], ["Critical faults", "0"], ["Next inspection", "In 6 days"]]
+      },
+      archive: {
+        badge: "Live · Inspection Archive",
+        pill: "41 Reports / Mo",
+        ring: "100%",
+        arc: "0",
+        kicker: "Audit Documentation",
+        title: "Photo-Verified Field Logs",
+        sub: "Technician condition records uploaded same day",
+        m: [["Annual visits logged", "1,420"], ["Photo attachments", "4,890"], ["First-visit resolve", "98.4%"], ["Avg sign-off delay", "0 hrs"]]
+      },
+      compliance: {
+        badge: "Live · Regulatory Passport",
+        pill: "EN 81-20 Ready",
+        ring: "100%",
+        arc: "2",
+        kicker: "Statutory Readiness",
+        title: "Zero Overdue Certificates",
+        sub: "Automated renewal tracking & witness test logs",
+        m: [["Active certificates", "248 / 248"], ["Audit compliance", "100%"], ["Load test intervals", "Scheduled"], ["OEM standard", "ISO 9001"]]
+      }
+    };
+    const stageEl = $(".sd-care-stage", sdCare);
+    const bdg = $("[data-care-badge]", sdCare);
+    const pil = $("[data-care-pill]", sdCare);
+    const rVal = $("[data-care-ring-val]", sdCare);
+    const hk = $("[data-care-hero-kicker]", sdCare);
+    const ht = $("[data-care-hero-title]", sdCare);
+    const hs = $("[data-care-hero-sub]", sdCare);
+    const mCells = $$(".sd-care-metric", sdCare);
+    $$("[data-care-view]", sdCare).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cfg = careViews[btn.getAttribute("data-care-view")];
+        if (!cfg) return;
+        $$("[data-care-view]", sdCare).forEach((b) => b.classList.toggle("active", b === btn));
+        if (stageEl) stageEl.style.setProperty("--arc-offset", cfg.arc);
+        if (bdg) bdg.textContent = cfg.badge;
+        if (pil) pil.textContent = cfg.pill;
+        if (rVal) rVal.textContent = cfg.ring;
+        if (hk) hk.textContent = cfg.kicker;
+        if (ht) ht.textContent = cfg.title;
+        if (hs) hs.textContent = cfg.sub;
+        cfg.m.forEach(([lbl, val], idx) => {
+          if (!mCells[idx]) return;
+          const sm = $("small", mCells[idx]);
+          const st = $("strong", mCells[idx]);
+          if (sm) sm.textContent = lbl;
+          if (st) st.textContent = val;
+        });
       });
     });
   }

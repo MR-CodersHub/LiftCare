@@ -32,9 +32,9 @@
   .service-grid.three { grid-template-columns: repeat(2, 1fr); }
   .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
   .esc-grid { grid-template-columns: 1fr; gap: 38px; }
-  .h2-stage-card, .h2-dispatch-grid, .h2-faq-grid, .h2-emg-console, .ab-journey-stage, .pr-mat-grid, .pr-cfg-grid, .pdp-showcase-grid { grid-template-columns: 1fr; gap: 30px; }
-  .h2-path-grid, .ab-cert-grid, .pdp-spec-grid { grid-template-columns: repeat(2, 1fr); }
-  .h2-path-rail { display: none; }
+  .h2-stage-card, .h2-dispatch-grid, .h2-faq-grid, .h2-emg-console, .ab-journey-stage, .pr-mat-grid, .pr-cfg-grid, .pdp-showcase-grid, .srv-iot-grid, .srv-avail-grid, .sd-care-grid, .sd-book-grid { grid-template-columns: 1fr; gap: 30px; }
+  .h2-path-grid, .ab-cert-grid, .pdp-spec-grid, .srv-disc-grid, .srv-proc-grid, .sd-cycle-grid, .sd-rel-grid { grid-template-columns: repeat(2, 1fr); }
+  .h2-path-rail, .srv-proc-rail { display: none; }
   .ab-val-grid { grid-template-columns: repeat(2, 1fr); }
   .ab-journey-rail { grid-template-columns: repeat(3, 1fr); }
   .pricing-grid { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
@@ -193,9 +193,7 @@
   .team-card .team-img { height: 300px; }
   .footer-top { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 56px 44px; }
   .footer-about, .footer-newsletter { grid-column: auto; max-width: none; }
-  .footer-newsletter form { flex-direction: column; align-items: stretch; }
-  .footer-newsletter .field { width: 100%; }
-  .footer-newsletter .btn { align-self: flex-end; }
+  .footer-newsletter form { flex-direction: row; align-items: flex-start; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
   .display-lg { font-size: 2.2rem; }
   .gallery-grid { grid-auto-rows: 130px; }
@@ -228,10 +226,10 @@
   .pr-filter-shell { flex-direction: column; align-items: stretch; }
   .pr-filter-shell .filter-bar { justify-content: center; }
   .pr-filter-count { text-align: center; }
-  .pr-spec-mini, .pr-cfg-kpis, .pdp-kpis, .pdp-spec-grid { grid-template-columns: 1fr; }
-  .pr-cfg-panel, .pr-cfg-stage { padding: 22px 18px; }
-  .pdp-media-frame { height: 320px; }
-  .pdp-actions .btn { width: 100%; }
+  .pr-spec-mini, .pr-cfg-kpis, .pdp-kpis, .pdp-spec-grid, .srv-disc-grid, .srv-proc-grid, .srv-iot-kpis, .srv-avail-slas, .sd-cycle-grid, .sd-care-metrics, .sd-rel-grid { grid-template-columns: 1fr; }
+  .pr-cfg-panel, .pr-cfg-stage, .srv-iot-stage, .srv-avail-card, .sd-care-stage, .sd-book-card { padding: 22px 18px; }
+  .pdp-media-frame, .srv-avail-frame { height: 320px; }
+  .pdp-actions .btn, .srv-avail-actions .btn { width: 100%; }
   .quick-links { grid-template-columns: 1fr; }
   .info-strip { grid-template-columns: 1fr; }
   .auth-panel { padding: 52px 22px; }
@@ -264,7 +262,7 @@
 [dir="rtl"] .hero-slide::after,
 [dir="rtl"] .hero-slide:nth-child(2)::after,
 [dir="rtl"] .hero-slide:nth-child(3)::after { background: linear-gradient(265deg, rgba(11,26,43,.94) 0%, rgba(11,26,43,.8) 48%, rgba(11,26,43,.56) 100%); }
-[dir="rtl"] .hero-arrow svg, [dir="rtl"] .btn svg, [dir="rtl"] .service-card .s-link svg, [dir="rtl"] .hc-compare-arrow svg { transform: scaleX(-1); }
+[dir="rtl"] .hero-arrow svg, [dir="rtl"] .btn svg, [dir="rtl"] .service-card .s-link svg, [dir="rtl"] .srv-disc-link svg, [dir="rtl"] .hc-compare-arrow svg { transform: scaleX(-1); }
 [dir="rtl"] .hero-prev svg { transform: none; }
 [dir="rtl"] .link-arrow svg { transform: scaleX(-1); }
 [dir="rtl"] .link-arrow:hover svg { transform: scaleX(-1) translateX(7px); }
@@ -274,3 +272,4 @@
 [dir="rtl"] .article-content ul li::after { content: "•"; color: var(--gold); margin-inline-start: 10px; }
 [dir="rtl"] .before-after .arrow-mid { transform: translate(-50%,-50%) scaleX(-1); }
 [dir="rtl"] .quick-link .q-icon svg, [dir="rtl"] .feature-icon svg { transform: scaleX(-1); }
+[dir="rtl"] .srv-sub-btn:hover { transform: translateX(-4px); }
