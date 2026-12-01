@@ -2694,3 +2694,372 @@ input[type="range"] { accent-color: var(--gold); }
   letter-spacing: .06em;
   text-transform: uppercase;
 }
+
+/* Products Page Redesigned Sections */
+.pr-filter-shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.pr-filter-shell .filter-bar { margin-bottom: 0; gap: 6px; }
+.pr-filter-shell .filter-btn { border-radius: 10px; border-color: transparent; background: transparent; padding: 10px 16px; }
+.pr-filter-shell .filter-btn:hover { background: var(--surface-2); }
+.pr-filter-shell .filter-btn.active { background: var(--midnight); color: #fff; box-shadow: 0 8px 20px rgba(11, 26, 43, .16); }
+[data-theme="dark"] .pr-filter-shell .filter-btn.active { background: var(--cyan-deep); }
+.pr-filter-count {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cyan-deep);
+}
+.product-card.pr-filtered-in { animation: prCardIn .42s var(--ease); }
+@keyframes prCardIn {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Products: Interactive Series Comparator */
+.pr-compare-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.pr-cmp-btn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: .25s ease;
+}
+.pr-cmp-btn:hover { border-color: rgba(69, 184, 199, .55); color: var(--text); }
+.pr-cmp-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--midnight-deep);
+}
+.pr-table-shell {
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.pr-table-shell .table-wrap { border-radius: 16px; }
+.compare-table thead th {
+  padding-block: 20px;
+  font-size: 13px;
+  border-bottom: 2px solid var(--line);
+}
+.pr-col-tag {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cyan-deep);
+  margin-top: 4px;
+}
+.compare-table td, .compare-table th { transition: background .25s ease; }
+.compare-table tbody tr:hover td,
+.compare-table tbody tr:hover th { background: rgba(69, 184, 199, .05); }
+.compare-table .featured-col {
+  background: rgba(197, 163, 106, .1);
+  box-shadow: inset 2px 0 0 rgba(197, 163, 106, .35), inset -2px 0 0 rgba(197, 163, 106, .35);
+}
+.pr-bar {
+  display: block;
+  width: 82px;
+  height: 4px;
+  margin: 7px auto 0;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.pr-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--cyan));
+  border-radius: 4px;
+}
+
+/* Products: Interactive Material & Cabin Twin */
+.pr-mat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr);
+  gap: 44px;
+  align-items: center;
+}
+.pr-swatch-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-block: 24px 16px;
+}
+.pr-swatch-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(197, 163, 106, .3);
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--gold-light);
+}
+.pr-swatch-chip {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cabin-accent, #C5A36A);
+  border: 1.5px solid rgba(255, 255, 255, .6);
+}
+
+.pr-cabin-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  background: radial-gradient(460px 260px at 50% 0%, rgba(69, 184, 199, .14), transparent 70%),
+              linear-gradient(155deg, #132840 0%, #091524 100%);
+  border: 1px solid rgba(69, 184, 199, .26);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.pr-cabin-stage {
+  position: relative;
+  height: 232px;
+  padding: 14px 18px 18px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  background: linear-gradient(180deg, #0D1D31 0%, #07111E 100%);
+  border: 1px solid rgba(255, 255, 255, .1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pr-cabin-box {
+  position: relative;
+  width: 84%;
+  height: 158px;
+  border-radius: 12px;
+  background: var(--cabin-wall, linear-gradient(145deg, #2B241A, #191510));
+  border: 2px solid var(--cabin-accent, #C5A36A);
+  box-shadow: 0 0 38px rgba(197, 163, 106, .18), inset 0 0 36px rgba(0, 0, 0, .48);
+  transition: background .45s ease, border-color .45s ease, box-shadow .45s ease;
+  overflow: hidden;
+}
+.pr-cabin-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .14) 50%, transparent 65%);
+  animation: prSheenSweep 5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes prSheenSweep {
+  0%, 100% { transform: translateX(-110%); }
+  50%      { transform: translateX(110%); }
+}
+.pr-cabin-led {
+  position: absolute;
+  top: 10px;
+  inset-inline: 18px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--cabin-accent, #C5A36A);
+  box-shadow: 0 4px 18px var(--cabin-accent, #C5A36A);
+  transition: background .45s ease, box-shadow .45s ease;
+}
+.pr-cabin-panel {
+  position: absolute;
+  inset: 28px 22px 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.pr-cabin-mirror {
+  width: 44%;
+  height: 76%;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid var(--cabin-accent, #C5A36A);
+  transition: border-color .45s ease;
+}
+.pr-cabin-rail {
+  position: absolute;
+  bottom: 14px;
+  inset-inline: 28px;
+  height: 5px;
+  border-radius: 5px;
+  background: var(--cabin-accent, #C5A36A);
+  transition: background .45s ease;
+}
+.pr-cabin-tag {
+  position: relative;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #fff;
+  background: rgba(11, 26, 43, .8);
+  border: 1px solid rgba(255, 255, 255, .14);
+}
+.pr-spec-mini {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.pr-spec-cell {
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .09);
+}
+.pr-spec-cell span { display: block; font-size: 10.5px; color: rgba(255, 255, 255, .6); }
+.pr-spec-cell strong { display: block; font-size: 12.5px; font-family: var(--font-display); color: var(--gold-light); margin-top: 2px; }
+
+/* Products: Custom Specification Sizing Engine (Replacing "Built in protection") */
+.pr-cfg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 38px;
+  align-items: center;
+}
+.pr-cfg-panel {
+  padding: 32px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.pr-cfg-group + .pr-cfg-group { margin-top: 22px; }
+.pr-cfg-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--cyan-deep);
+  margin-bottom: 10px;
+}
+.pr-cfg-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pr-cfg-btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: .25s ease;
+}
+.pr-cfg-btn:hover { border-color: rgba(69, 184, 199, .55); color: var(--text); }
+.pr-cfg-btn.active {
+  background: var(--midnight);
+  border-color: var(--midnight);
+  color: #fff;
+}
+[data-theme="dark"] .pr-cfg-btn.active {
+  background: var(--cyan-deep);
+  border-color: var(--cyan-deep);
+}
+.pr-cfg-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+.pr-cfg-stage {
+  --cfg-spin: 5s;
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  background: radial-gradient(460px 260px at 80% 10%, rgba(69, 184, 199, .18), transparent 65%),
+              linear-gradient(155deg, #132840 0%, #091524 100%);
+  border: 1px solid rgba(69, 184, 199, .26);
+  box-shadow: var(--shadow-lg);
+  color: #fff;
+  overflow: hidden;
+}
+.pr-cfg-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(69, 184, 199, .05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(69, 184, 199, .05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.pr-cfg-stage > * { position: relative; z-index: 2; }
+.pr-cfg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.pr-cfg-visual {
+  border-radius: 16px;
+  background: rgba(6, 14, 24, .55);
+  border: 1px solid rgba(255, 255, 255, .08);
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.pr-cfg-svg { display: block; width: 100%; height: auto; }
+.pr-rotor { transform-box: fill-box; transform-origin: center; animation: escGearSpin var(--cfg-spin, 5s) linear infinite; }
+.pr-rotor-rev { transform-box: fill-box; transform-origin: center; animation: escGearSpin calc(var(--cfg-spin, 5s) * 1.4) linear infinite reverse; }
+.pr-flux { stroke-dasharray: 8 8; animation: escHandrailFlow 1.8s linear infinite; }
+.pr-cfg-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.pr-cfg-kpi {
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+.pr-cfg-kpi strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--gold-light);
+  line-height: 1.15;
+}
+.pr-cfg-kpi span {
+  display: block;
+  font-size: 11px;
+  color: rgba(255, 255, 255, .64);
+  margin-top: 3px;
+}

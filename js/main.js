@@ -246,10 +246,19 @@
       filter.classList.add("active");
       const value = filter.getAttribute("data-filter");
       const items = $$("[data-category]", group);
+      let shown = 0;
       items.forEach((item) => {
         const ok = value === "all" || item.getAttribute("data-category") === value;
         item.classList.toggle("hide", !ok);
+        item.classList.remove("pr-filtered-in");
+        if (ok) {
+          shown++;
+          void item.offsetWidth;
+          item.classList.add("pr-filtered-in");
+        }
       });
+      const countEl = $("[data-filter-count]", group);
+      if (countEl) countEl.textContent = `Showing ${shown} system${shown === 1 ? "" : "s"}`;
       return;
     }
     const acc = e.target.closest(".acc-head");
@@ -283,10 +292,28 @@
       const row = swatch.closest(".swatch-row");
       $$(".swatch", row).forEach((s) => s.classList.remove("active"));
       swatch.classList.add("active");
+      const name = swatch.getAttribute("data-name") || "";
       const target = row.getAttribute("data-target");
-      const label = row.getAttribute("data-label") || $("#swatchLabel");
-      if (target && $(target)) $(target).textContent = swatch.getAttribute("data-name") || "";
-      if (label) label.textContent = swatch.getAttribute("data-name") || "";
+      if (target && $(target)) $(target).textContent = name;
+      const prefix = row.getAttribute("data-label");
+      const labelEl = $("#swatchLabel");
+      if (labelEl) labelEl.textContent = (prefix ? prefix + " " : "") + name;
+      const matSec = swatch.closest("[data-pr-material]");
+      if (matSec) {
+        const wall = swatch.getAttribute("data-wall");
+        const accent = swatch.getAttribute("data-accent");
+        const cladding = swatch.getAttribute("data-cladding");
+        const rail = swatch.getAttribute("data-rail");
+        const temp = swatch.getAttribute("data-temp");
+        if (wall) matSec.style.setProperty("--cabin-wall", wall);
+        if (accent) matSec.style.setProperty("--cabin-accent", accent);
+        const cEl = $("[data-mat-cladding]", matSec);
+        const rEl = $("[data-mat-rail]", matSec);
+        const tEl = $("[data-mat-temp]", matSec);
+        if (cEl && cladding) cEl.textContent = cladding;
+        if (rEl && rail) rEl.textContent = rail;
+        if (tEl && temp) tEl.textContent = temp;
+      }
       return;
     }
     const searchBtn = e.target.closest("#searchSubmit");
@@ -771,6 +798,54 @@
         site: "Aurora Tower, Singapore",
         bar: "98%",
         metrics: [["2,000", "Kg capacity"], ["8.0", "m/s express"], ["48", "Month warranty"]]
+      },
+      home: {
+        eyebrow: "Series 110 · Residential compact",
+        h1: "Home Lift <span class=\"gold\">Compact.</span>",
+        desc: "Whisper-quiet minimal-pit home elevation requiring zero overhead headroom extension for private villas and penthouses.",
+        splitTitle: "Compact residential fit.<br><span class=\"gold\">Effortless installation.</span>",
+        splitDesc: "Single-phase power input, whisper acoustic mounting and bespoke timber or champagne metalwork finishes tailored for homes.",
+        img: "images/elevator-accessible.jpg",
+        alt: "Residential compact lift cabin",
+        site: "Maison Verre, Paris",
+        bar: "86%",
+        metrics: [["400", "Kg capacity"], ["0.4", "m/s speed"], ["24", "Month warranty"]]
+      },
+      atelier: {
+        eyebrow: "Series 220 · Bespoke studio",
+        h1: "Atelier <span class=\"gold\">Custom Lift.</span>",
+        desc: "Collaborative architectural cabin commissions uniting hand-finished stone, PVD bronze metals and acoustic lighting.",
+        splitTitle: "One-of-a-kind cabins.<br><span class=\"gold\">Co-authored with architects.</span>",
+        splitDesc: "Custom portal reveals, carved stone flooring and destination touch panels detailed individually for signature hospitality.",
+        img: "images/elevator-destination-control.jpg",
+        alt: "Bespoke destination-control interior",
+        site: "Kensington Atelier, London",
+        bar: "95%",
+        metrics: [["1,000", "Kg capacity"], ["2.5", "m/s speed"], ["36", "Month warranty"]]
+      },
+      service: {
+        eyebrow: "Series 330 · Hospitality service",
+        h1: "Forge <span class=\"gold\">Service Lift.</span>",
+        desc: "Deep back-of-house logistics lift keeping carts, linen and culinary equipment moving quietly behind hospitality operations.",
+        splitTitle: "Built for back-of-house.<br><span class=\"gold\">Clean steel utility.</span>",
+        splitDesc: "Stainless bumper rails, wipe-clean ceilings and heavy duty guide rollers engineered for nonstop commercial schedules.",
+        img: "images/freight-elevator-alt.jpg",
+        alt: "Commercial building service elevator",
+        site: "Grand Terminal Hotel, Vienna",
+        bar: "91%",
+        metrics: [["1,600", "Kg capacity"], ["1.6", "m/s speed"], ["24", "Month warranty"]]
+      },
+      walkway: {
+        eyebrow: "Series 450 · Horizontal transit",
+        h1: "Pathway <span class=\"gold\">Moving Walk.</span>",
+        desc: "Long-span horizontal and low-incline autowalks with smooth induction start and luggage-safe aluminum pallets.",
+        splitTitle: "Concourse throughput.<br><span class=\"gold\">Low-friction guidance.</span>",
+        splitDesc: "Automatic radar sleep throttling and heavy-duty comb safety switches engineered for airports and rail hubs.",
+        img: "images/escalator-transit.jpg",
+        alt: "Station transit moving walkway",
+        site: "Central Concourse, Zurich",
+        bar: "93%",
+        metrics: [["1,000", "mm pallet width"], ["0.6", "m/s flow"], ["24", "Month warranty"]]
       }
     };
     const data = systems[sysKey];
@@ -887,6 +962,65 @@
     if (img.complete && img.naturalWidth === 0) img.style.display = "none";
     img.addEventListener("error", () => { img.style.display = "none"; });
   });
+
+  const prCompare = $("[data-pr-compare]");
+  if (prCompare) {
+    $$("[data-cmp-col]", prCompare).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const col = btn.getAttribute("data-cmp-col");
+        $$("[data-cmp-col]", prCompare).forEach((b) => b.classList.toggle("active", b === btn));
+        $$("[data-col]", prCompare).forEach((cell) => {
+          cell.classList.toggle("featured-col", cell.getAttribute("data-col") === col);
+        });
+      });
+    });
+  }
+
+  const prCfg = $("[data-pr-cfg]");
+  if (prCfg) {
+    let rise = "mid";
+    let app = "passenger";
+    const cfgMap = {
+      low_passenger:  { spin: "7s",   badge: "Low-Rise · Whisper MRL",   drive: "Compact MRL Traction", speed: "1.0 - 1.6 m/s", pit: "1,150 mm / 3,400 mm", save: "-34% Grid Draw" },
+      low_glass:      { spin: "6.5s", badge: "Low-Rise · Scenic MRL",    drive: "Frameless Glass MRL",  speed: "1.0 - 1.75 m/s",pit: "1,250 mm / 3,550 mm", save: "-36% Grid Draw" },
+      low_freight:    { spin: "8s",   badge: "Low-Rise · Heavy Hydra",   drive: "Dual-Ram Hydraulic",   speed: "0.63 - 1.0 m/s",pit: "1,500 mm / 3,800 mm", save: "-26% Standby" },
+      mid_passenger:  { spin: "4.6s", badge: "Mid-Rise · Gearless",      drive: "PM Gearless Regen",    speed: "2.5 - 4.0 m/s", pit: "1,550 mm / 3,900 mm", save: "-40% Grid Draw" },
+      mid_glass:      { spin: "4.4s", badge: "Mid-Rise · Signature Glass",drive: "Panoramic PM Regen",  speed: "2.5 - 4.0 m/s", pit: "1,650 mm / 4,100 mm", save: "-41% Grid Draw" },
+      mid_freight:    { spin: "6s",   badge: "Mid-Rise · Geared Drive",  drive: "High-Torque Geared",   speed: "1.0 - 1.6 m/s", pit: "1,850 mm / 4,200 mm", save: "-32% Regen Load" },
+      high_passenger: { spin: "2.6s", badge: "High-Rise · Express Bank", drive: "Dual-Winding Express", speed: "6.0 - 8.0 m/s", pit: "2,400 mm / 5,200 mm", save: "-44% Grid Draw" },
+      high_glass:     { spin: "2.8s", badge: "High-Rise · Sky Atrium",   drive: "Shrouded Scenic Regen",speed: "5.0 - 7.0 m/s", pit: "2,500 mm / 5,300 mm", save: "-43% Grid Draw" },
+      high_freight:   { spin: "3.8s", badge: "High-Rise · Tower Service",drive: "Heavy Traction Core",  speed: "2.5 - 3.5 m/s", pit: "2,200 mm / 4,600 mm", save: "-38% Grid Draw" }
+    };
+    const stageEl = $(".pr-cfg-stage", prCfg);
+    const badgeEl = $("[data-cfg-badge]", prCfg);
+    const driveEl = $("[data-cfg-drive]", prCfg);
+    const speedEl = $("[data-cfg-speed]", prCfg);
+    const pitEl   = $("[data-cfg-pit]", prCfg);
+    const saveEl  = $("[data-cfg-save]", prCfg);
+    const renderCfg = () => {
+      const cfg = cfgMap[`${rise}_${app}`] || cfgMap.mid_passenger;
+      if (stageEl) stageEl.style.setProperty("--cfg-spin", cfg.spin);
+      if (badgeEl) badgeEl.textContent = cfg.badge;
+      if (driveEl) driveEl.textContent = cfg.drive;
+      if (speedEl) speedEl.textContent = cfg.speed;
+      if (pitEl)   pitEl.textContent   = cfg.pit;
+      if (saveEl)  saveEl.textContent  = cfg.save;
+    };
+    $$("[data-cfg-rise]", prCfg).forEach((b) => {
+      b.addEventListener("click", () => {
+        rise = b.getAttribute("data-cfg-rise");
+        $$("[data-cfg-rise]", prCfg).forEach((x) => x.classList.toggle("active", x === b));
+        renderCfg();
+      });
+    });
+    $$("[data-cfg-app]", prCfg).forEach((b) => {
+      b.addEventListener("click", () => {
+        app = b.getAttribute("data-cfg-app");
+        $$("[data-cfg-app]", prCfg).forEach((x) => x.classList.toggle("active", x === b));
+        renderCfg();
+      });
+    });
+  }
 
   startSlider();
 })();

@@ -32,7 +32,7 @@
   .service-grid.three { grid-template-columns: repeat(2, 1fr); }
   .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
   .esc-grid { grid-template-columns: 1fr; gap: 38px; }
-  .h2-stage-card, .h2-dispatch-grid, .h2-faq-grid, .h2-emg-console, .ab-journey-stage { grid-template-columns: 1fr; gap: 30px; }
+  .h2-stage-card, .h2-dispatch-grid, .h2-faq-grid, .h2-emg-console, .ab-journey-stage, .pr-mat-grid, .pr-cfg-grid { grid-template-columns: 1fr; gap: 30px; }
   .h2-path-grid, .ab-cert-grid { grid-template-columns: repeat(2, 1fr); }
   .h2-path-rail { display: none; }
   .ab-val-grid { grid-template-columns: repeat(2, 1fr); }
@@ -225,6 +225,11 @@
   .ab-val-grid, .ab-cert-grid, .ab-j-cards { grid-template-columns: 1fr; }
   .ab-journey-rail { grid-template-columns: repeat(2, 1fr); }
   .ab-era-spot { padding: 26px 22px; }
+  .pr-filter-shell { flex-direction: column; align-items: stretch; }
+  .pr-filter-shell .filter-bar { justify-content: center; }
+  .pr-filter-count { text-align: center; }
+  .pr-spec-mini, .pr-cfg-kpis { grid-template-columns: 1fr; }
+  .pr-cfg-panel, .pr-cfg-stage { padding: 22px 18px; }
   .quick-links { grid-template-columns: 1fr; }
   .info-strip { grid-template-columns: 1fr; }
   .auth-panel { padding: 52px 22px; }
