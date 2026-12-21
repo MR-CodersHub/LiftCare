@@ -3,8 +3,8 @@
   position: relative; isolation: isolate; overflow: hidden; background: var(--bg);
 }
 .auth-shell::before, .auth-shell::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; }
-.auth-shell::before { width: 640px; height: 640px; top: -300px; inset-inline-start: -220px; background: radial-gradient(circle, rgba(69,184,199,.13), transparent 68%); }
-.auth-shell::after { width: 720px; height: 720px; bottom: -360px; inset-inline-end: -260px; background: radial-gradient(circle, rgba(197,163,106,.12), transparent 68%); }
+.auth-shell::before { width: 640px; height: 640px; top: -300px; inset-inline-start: -220px; background: radial-gradient(circle, rgba(93, 97, 104,.13), transparent 68%); }
+.auth-shell::after { width: 720px; height: 720px; bottom: -360px; inset-inline-end: -260px; background: radial-gradient(circle, rgba(196, 32, 41,.12), transparent 68%); }
 
 .auth-card {
   width: min(100%, 470px); padding: 42px 42px 38px; background: var(--surface);
@@ -19,7 +19,7 @@
 .auth-form .field { margin-bottom: 18px; }
 .auth-card .field label { margin-bottom: 8px; }
 .auth-card .field input:not([type="checkbox"]) { height: 50px; min-height: 50px; padding-inline: 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line-strong); color: var(--text); font-size: 14px; }
-.auth-card .field input:not([type="checkbox"]):focus { border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(69,184,199,.1); }
+.auth-card .field input:not([type="checkbox"]):focus { border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(93, 97, 104,.1); }
 .auth-card .field input:not([type="checkbox"]).is-error { border-color: #C05252; box-shadow: 0 0 0 4px rgba(192,82,82,.09); }
 .auth-card .err-msg { min-height: 15px; margin-top: 5px; font-size: 11px; color: #C05252; }
 .auth-input { position: relative; }

@@ -82,7 +82,45 @@
 
   let navTimer = null;
   let floorTimer = null;
+  let preloadTimer = null;
   let safetyTimer = null;
+
+  function getCurrentFile() {
+    const seg = (location.pathname.split("/").pop() || "").trim().toLowerCase();
+    return seg && seg.includes(".") ? seg : "index.html";
+  }
+
+  function isHomeFile(file) {
+    return file === "index.html" || file === "home-2.html";
+  }
+
+  function transitionMarkup() {
+    return (
+      '<div class="lt-crest"></div>' +
+      '<div class="lt-grid"></div>' +
+      '<div class="lt-rails"><span></span><span></span></div>' +
+      '<div class="lt-seam"></div>' +
+      '<div class="lt-cabin">' +
+        '<div class="lt-badge">' +
+          '<div class="lt-mini-shaft"><span class="lt-mini-cable"></span><span class="lt-mini-car"></span></div>' +
+          '<div class="lt-arrows" aria-hidden="true">' +
+            '<svg viewBox="0 0 16 10" fill="none"><path d="M2 8 8 2l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            '<svg viewBox="0 0 16 10" fill="none"><path d="M2 8 8 2l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            '<svg viewBox="0 0 16 10" fill="none"><path d="M2 8 8 2l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</div>' +
+        '</div>' +
+        '<div class="lt-info">' +
+          '<div class="lt-status"><span class="lt-dot"></span><span>Calibrating</span></div>' +
+          '<strong class="lt-dest">LiftCare</strong>' +
+        '</div>' +
+        '<div class="lt-floor-wrap">' +
+          '<small>FL</small>' +
+          '<span class="lt-floor">01</span>' +
+        '</div>' +
+        '<div class="lt-track"><span class="lt-bar"></span></div>' +
+      '</div>'
+    );
+  }
 
   function ensureTransitionLayer() {
     let curtain = $(".page-transition");
@@ -94,30 +132,9 @@
     if (!curtain.dataset.hydrated) {
       curtain.setAttribute("aria-hidden", "true");
       curtain.dataset.hydrated = "1";
-      curtain.innerHTML =
-        '<div class="lt-crest"></div>' +
-        '<div class="lt-grid"></div>' +
-        '<div class="lt-rails"><span></span><span></span></div>' +
-        '<div class="lt-seam"></div>' +
-        '<div class="lt-cabin">' +
-          '<div class="lt-badge">' +
-            '<div class="lt-mini-shaft"><span class="lt-mini-cable"></span><span class="lt-mini-car"></span></div>' +
-            '<div class="lt-arrows" aria-hidden="true">' +
-              '<svg viewBox="0 0 16 10" fill="none"><path d="M2 8 8 2l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-              '<svg viewBox="0 0 16 10" fill="none"><path d="M2 8 8 2l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-              '<svg viewBox="0 0 16 10" fill="none"><path d="M2 8 8 2l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-            '</div>' +
-          '</div>' +
-          '<div class="lt-info">' +
-            '<div class="lt-status"><span class="lt-dot"></span><span>Ascending</span></div>' +
-            '<strong class="lt-dest">LiftCare</strong>' +
-          '</div>' +
-          '<div class="lt-floor-wrap">' +
-            '<small>FL</small>' +
-            '<span class="lt-floor">01</span>' +
-          '</div>' +
-          '<div class="lt-track"><span class="lt-bar"></span></div>' +
-        '</div>';
+      if (!$(".lt-cabin", curtain)) {
+        curtain.innerHTML = transitionMarkup();
+      }
     }
     return curtain;
   }
@@ -125,19 +142,22 @@
   function resetTransition(immediate) {
     clearTimeout(navTimer);
     clearInterval(floorTimer);
+    clearTimeout(preloadTimer);
     clearTimeout(safetyTimer);
     navTimer = null;
     floorTimer = null;
+    preloadTimer = null;
     safetyTimer = null;
+    document.documentElement.classList.remove("home-preload", "home-handoff");
     const curtain = $(".page-transition");
     if (!curtain) return;
     if (immediate) {
       curtain.style.transition = "none";
-      curtain.classList.remove("active");
+      curtain.classList.remove("active", "is-exiting", "is-descending", "is-arrived");
       void curtain.offsetHeight;
       curtain.style.transition = "";
     } else {
-      curtain.classList.remove("active");
+      curtain.classList.remove("active", "is-exiting", "is-descending", "is-arrived");
     }
     const bar = $(".lt-bar", curtain);
     if (bar) {
@@ -147,10 +167,107 @@
     }
   }
 
-  ensureTransitionLayer();
+  function dismissHomeLoader(curtain) {
+    if (!curtain) return;
+    curtain.classList.add("active");
+    document.documentElement.classList.remove("home-preload", "home-handoff");
+    void curtain.offsetHeight;
+    curtain.classList.add("is-exiting");
+    curtain.classList.remove("active");
+    preloadTimer = setTimeout(() => {
+      preloadTimer = null;
+      resetTransition(true);
+    }, 600);
+  }
+
+  function initHomePreloader() {
+    const curFile = getCurrentFile();
+    if (!isHomeFile(curFile)) {
+      document.documentElement.classList.remove("home-preload", "home-handoff");
+      return;
+    }
+    if (!document.documentElement.classList.contains("home-preload")) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      resetTransition(true);
+      return;
+    }
+
+    const curtain = ensureTransitionLayer();
+    curtain.classList.add("active");
+
+    let handoff = null;
+    try {
+      const raw = sessionStorage.getItem("liftcare_home_handoff");
+      sessionStorage.removeItem("liftcare_home_handoff");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Date.now() - parsed.ts < 5000) handoff = parsed;
+      }
+    } catch (e) { /* storage unavailable */ }
+
+    const meta = pageMap[curFile] || { name: "Home", floor: "01" };
+    const statusText = $(".lt-status span:last-child", curtain);
+    const destEl = $(".lt-dest", curtain);
+    const floorEl = $(".lt-floor", curtain);
+    if (destEl) destEl.textContent = meta.name;
+
+    if (handoff) {
+      if (floorEl) floorEl.textContent = meta.floor;
+      if (statusText) statusText.textContent = "Arrived";
+      curtain.classList.add("is-arrived");
+      preloadTimer = setTimeout(() => dismissHomeLoader(curtain), 280);
+      safetyTimer = setTimeout(() => resetTransition(true), 2200);
+      return;
+    }
+
+    const sequence = curFile === "home-2.html" ? ["B1", "G", "01", "02"] : ["B2", "B1", "G", "01"];
+    let idx = 0;
+    if (floorEl) floorEl.textContent = sequence[0];
+    if (statusText) statusText.textContent = "Calibrating";
+
+    clearInterval(floorTimer);
+    floorTimer = setInterval(() => {
+      idx++;
+      if (idx < sequence.length && floorEl) floorEl.textContent = sequence[idx];
+      if (idx >= sequence.length - 1) {
+        clearInterval(floorTimer);
+        floorTimer = null;
+      }
+    }, 175);
+
+    const startTime = performance.now();
+    let dismissed = false;
+    function completeEntrance() {
+      if (dismissed) return;
+      dismissed = true;
+      clearInterval(floorTimer);
+      floorTimer = null;
+      if (floorEl) floorEl.textContent = meta.floor;
+      if (statusText) statusText.textContent = "Arrived";
+      curtain.classList.add("is-arrived");
+      preloadTimer = setTimeout(() => dismissHomeLoader(curtain), 210);
+    }
+
+    const minShowMs = 760;
+    const scheduleComplete = () => {
+      const wait = Math.max(0, minShowMs - (performance.now() - startTime));
+      preloadTimer = setTimeout(completeEntrance, wait);
+    };
+
+    if (document.readyState === "complete") {
+      scheduleComplete();
+    } else {
+      window.addEventListener("load", scheduleComplete, { once: true });
+    }
+    safetyTimer = setTimeout(completeEntrance, 1800);
+  }
+
+  initHomePreloader();
 
   window.addEventListener("pageshow", (e) => {
-    resetTransition(true);
+    if (e.persisted || !isHomeFile(getCurrentFile())) {
+      resetTransition(true);
+    }
     if (e.persisted) {
       document.body.classList.remove("no-scroll");
       const mobile = $(".mobile-nav");
@@ -163,14 +280,17 @@
   window.addEventListener("pagehide", (e) => {
     clearTimeout(navTimer);
     clearInterval(floorTimer);
+    clearTimeout(preloadTimer);
     clearTimeout(safetyTimer);
     if (e.persisted) resetTransition(true);
   });
 
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && !navTimer) {
+    if (document.visibilityState === "visible" && !navTimer && !preloadTimer) {
       const curtain = $(".page-transition");
-      if (curtain && curtain.classList.contains("active")) resetTransition(true);
+      if (curtain && (curtain.classList.contains("active") || curtain.classList.contains("is-exiting"))) {
+        resetTransition(true);
+      }
     }
   });
 
@@ -355,24 +475,40 @@
       toast("Your plan selection has been saved for this session.", "", "Plan selected");
       return;
     }
-    const link = e.target.closest('a[href$=".html"]');
+    const link = e.target.closest("a[href]");
     if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && link.target !== "_blank" && !link.hasAttribute("download")) {
-      const url = link.getAttribute("href");
-      if (!url || url === location.pathname.split("/").pop()) return;
+      const rawHref = (link.getAttribute("href") || "").trim();
+      if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:") || rawHref.startsWith("javascript:")) return;
+      let destFile = "";
+      let parsed;
+      try {
+        parsed = new URL(rawHref, location.href);
+        const sameOrigin = location.protocol === "file:" ? parsed.protocol === "file:" : parsed.origin === location.origin;
+        if (!sameOrigin) return;
+        const seg = (parsed.pathname.split("/").pop() || "").toLowerCase();
+        destFile = seg && seg.includes(".") ? seg : "index.html";
+      } catch (err) {
+        return;
+      }
+      if (!isHomeFile(destFile)) return;
+      const curFile = getCurrentFile();
+      if (parsed.hash && destFile === curFile) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       e.preventDefault();
       if (navTimer) return;
       const curtain = ensureTransitionLayer();
       resetTransition(true);
-      const file = url.split("/").pop().split("?")[0].split("#")[0];
-      const meta = pageMap[file] || { name: (link.textContent || "").trim() || "LiftCare", floor: "01" };
+      const meta = pageMap[destFile] || { name: "Home", floor: "01" };
       const destEl = $(".lt-dest", curtain);
       const floorEl = $(".lt-floor", curtain);
+      const statusText = $(".lt-status span:last-child", curtain);
+      const startNum = parseInt((pageMap[curFile] || {}).floor || "01", 10);
+      const endNum = parseInt(meta.floor, 10);
+      const isDescending = endNum < startNum;
+      curtain.classList.toggle("is-descending", isDescending);
+      if (statusText) statusText.textContent = isDescending ? "Descending" : "Ascending";
       if (destEl) destEl.textContent = meta.name;
       if (floorEl) {
-        const curFile = location.pathname.split("/").pop() || "index.html";
-        const startNum = parseInt((pageMap[curFile] || {}).floor || "01", 10);
-        const endNum = parseInt(meta.floor, 10);
         const steps = 6;
         let step = 0;
         floorEl.textContent = String(startNum).padStart(2, "0");
@@ -388,9 +524,12 @@
       curtain.classList.add("active");
       navTimer = setTimeout(() => {
         navTimer = null;
-        location.href = url;
-      }, 620);
-      safetyTimer = setTimeout(() => resetTransition(false), 3500);
+        try {
+          sessionStorage.setItem("liftcare_home_handoff", JSON.stringify({ file: destFile, ts: Date.now() }));
+        } catch (err) { /* storage unavailable */ }
+        location.href = rawHref;
+      }, 560);
+      safetyTimer = setTimeout(() => resetTransition(false), 3200);
     }
   });
 
@@ -559,7 +698,7 @@
     entries.forEach((entry) => {
       if (entry.isIntersecting) { entry.target.classList.add("in"); revealer.unobserve(entry.target); }
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -50px 0px" });
+  }, { threshold: 0.05, rootMargin: "0px 0px 20px 0px" });
   $$(".reveal").forEach((el) => revealer.observe(el));
 
   const statObserver = new IntersectionObserver((entries) => {
@@ -570,18 +709,19 @@
       const suffix = el.getAttribute("data-suffix") || "";
       const prefix = el.getAttribute("data-prefix") || "";
       const decimals = (el.getAttribute("data-count") || "").split(".")[1] ? 1 : 0;
-      const duration = 1600;
+      const duration = 900;
       const start = performance.now();
       function tick(now) {
         const p = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = prefix + (target * eased).toFixed(decimals) + suffix;
+        const val = target * eased;
+        el.textContent = prefix + val.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
         if (p < 1) requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
       statObserver.unobserve(el);
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.15 });
   $$("[data-count]").forEach((el) => statObserver.observe(el));
 
   function onScroll() {
