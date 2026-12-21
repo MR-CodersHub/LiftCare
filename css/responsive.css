@@ -74,6 +74,14 @@
   .hero-split.reverse .split-media { order: 0; }
   .hero-split-media { height: 440px; }
   .hero-split--home2 { height: auto; min-height: 0; max-height: none; display: block; padding-block: 42px 0; }
+  .h1-poster { height: auto; min-height: 0; }
+  .h1-poster-grid { grid-template-columns: 1fr; }
+  .h1-left { padding: 36px 24px 30px; border-inline-end: none; border-bottom: 1px solid var(--line); }
+  .h1-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .h1-stage { height: 320px; }
+  .h1-ribbon-wrap { margin-top: 0; margin-inline-start: 0; padding-inline-start: 0; filter: none; }
+  .h1-ribbon-wrap::before { display: none; }
+  .h1-ribbon { clip-path: none; flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px 24px; }
   .h2-hero-grid { grid-template-columns: 1fr; gap: 36px; }
   .h2-hero-copy { order: -1; padding-block: 0; }
   .h2-buckle-stage { min-height: 0; padding-inline: 0; }
@@ -121,6 +129,11 @@
   .hs-item { padding: 22px 20px; gap: 16px; }
   .hs-icon { width: 50px; height: 50px; border-radius: 15px; }
   .hero-split--home2 { padding-block: 36px 0; }
+  .h1-stage { height: 260px; }
+  .h1-rib-stats { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .h1-fin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 0; }
+  .h1-fin-card:nth-child(2n) { border-inline-end: none; }
+  .h1-fin-card:nth-child(-n+2) { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
   .h2-hero-title { font-size: clamp(2.05rem, 8.2vw, 3rem); }
   .h2-cab-doors { height: 184px; }
   .h2-mq-label { font-size: 10px; letter-spacing: .14em; margin-bottom: 18px; }
@@ -296,6 +309,13 @@
   .bd-prose-card, .bl-feat-body, .cta-band, .pj-cta-band, .form-card { padding: 22px 16px; }
   .footer-newsletter form { flex-direction: row; align-items: stretch; }
   .topbar-list li + li::before { display: none; }
+  .h1-left { padding: 26px 14px 24px; }
+  .h1-pillars { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .h1-stage { height: 210px; }
+  .h1-ribbon { padding: 16px 14px; }
+  .h1-rib-stats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .h1-finishes { padding: 14px 12px 18px; }
+  .h1-foot-actions .btn { flex: 1 1 auto; }
 }
 
 @media (max-width: 380px) {
