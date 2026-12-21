@@ -60,7 +60,7 @@
 
   const pageMap = {
     "index.html": { name: "Home", floor: "01" },
-    "home-2.html": { name: "Home 2", floor: "02" },
+    "home-2.html": { name: "Safety", floor: "02" },
     "about.html": { name: "About", floor: "03" },
     "products.html": { name: "Products", floor: "04" },
     "product-details.html": { name: "Product Details", floor: "04" },
@@ -91,7 +91,7 @@
   }
 
   function isHomeFile(file) {
-    return file === "index.html" || file === "home-2.html";
+    return file === "index.html";
   }
 
   function transitionMarkup() {
@@ -473,6 +473,16 @@
     }
     if (e.target.closest("[data-observe]")) {
       toast("Your plan selection has been saved for this session.", "", "Plan selected");
+      return;
+    }
+    const hpNextBtn = e.target.closest("[data-hp-next]");
+    if (hpNextBtn) {
+      e.preventDefault();
+      const heroSec = hpNextBtn.closest(".hero-page");
+      const nextSec = heroSec && heroSec.nextElementSibling;
+      if (nextSec) {
+        nextSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
       return;
     }
     const link = e.target.closest("a[href]");
